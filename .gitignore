@@ -1,0 +1,63 @@
+# ==============================================================================
+# WordPress Project .gitignore
+# ==============================================================================
+
+# Environment & Configuration (chứa thông tin bảo mật database, secret keys)
+wp-config.php
+.env
+.env.*
+!.env.example
+
+# Logs & Database exports
+*.log
+*.sql
+*.sql.gz
+*.sqlite
+wp-content/debug.log
+
+# WordPress Content: Uploads, Cache, Backups
+wp-content/uploads/
+wp-content/blogs.dir/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/ai1wm-backups/
+wp-content/updraft/
+wp-content/cache/
+wp-content/backups/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+rsssl-managed-htaccess.lock
+
+# Node / NPM / Yarn dependencies
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+# Sass cache
+.sass-cache/
+*.css.map
+
+# IDE / Editor files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swo
+*.swn
+*~
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini

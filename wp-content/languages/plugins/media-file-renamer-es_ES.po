@@ -1,0 +1,128 @@
+# Translation of Plugins - Media File Renamer: Rename for better SEO (AI-Powered) - Stable (latest release) in Spanish (Spain)
+# This file is distributed under the same license as the Plugins - Media File Renamer: Rename for better SEO (AI-Powered) - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2024-03-15 09:11:26+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.3\n"
+"Language: es\n"
+"Project-Id-Version: Plugins - Media File Renamer: Rename for better SEO (AI-Powered) - Stable (latest release)\n"
+
+#: classes/core.php:2226
+msgid "The image alt could not be updated."
+msgstr "La imagen alt no se ha podido actualizar."
+
+#: classes/ui.php:106
+msgid "After an update, please reload this Edit Media page."
+msgstr "Después de una actualización, vuelve a recargar esta página editar medios."
+
+#: classes/core.php:2199
+msgid "The update title or alt parameters are missing."
+msgstr "Faltan los parámetros 'title' o 'alt' de la actualización."
+
+#: classes/rest.php:402 classes/rest.php:421
+msgid "This feature for Pro users."
+msgstr "Esta característica para los usuarios Pro."
+
+#: common/news.php:84
+msgid "<h2 style=\"margin: 0 0 10px 0\" class=\"title\">AI Engine by Meow Apps: The Power of AI into WordPress 💫</h2>"
+msgstr "<h2 style=\"margin: 0 0 10px 0\" class=\"title\">Motor de IA de Meow Apps: El poder de la IA en WordPress 💫</h2>"
+
+#: common/news.php:101
+msgid "❌ Delete"
+msgstr "❌ Borrar"
+
+#: common/news.php:92
+msgid "👉 AI Engine at WordPress.org"
+msgstr "👉 Motor de IA en WordPress.org"
+
+#: common/news.php:87
+msgid "<p style=\"font-size: 14px;\">Since the end of 2022, I worked a lot to craft <b>the perfect AI plugin for WordPress</b>. Since March 2023, it's perfectly stable and packed with features. You'll get chatbots, AI forms, easy model training, content and images generation, a template system that will allow you to create your personal assistants for various tasks and much more! Here it is: <a href=\"%s\" target=\"_blank\">AI Engine</a>. Believe me, you will enjoy this. Have fun, and let me know how it goes! 🥳</p>"
+msgstr "<p style=\"font-size: 14px;\">Desde finales de 2022, trabajé mucho para crear <b>el plugin de IA perfecto para WordPress</b>. A partir de marzo de 2023, es perfectamente estable y está repleto de características. ¡Obtendrás chatbots, formularios de IA, entrenamiento sencillo de modelos, generación de contenido e imágenes, un sistema de plantillas que te permitirá crear tus asistentes personales para diversas tareas y mucho más! Aquí está: <a href=\"%s\" target=\"_blank\">Motor de IA</a>. Créeme, disfrutarás de esto. ¡Diviértete y cuéntame cómo te va! 🥳</p>"
+
+#: common/ratings.php:120
+msgid "Hide"
+msgstr "Ocultar"
+
+#: common/ratings.php:106
+msgid "✌️ Done!"
+msgstr "✌️ ¡Hecho!"
+
+#: common/ratings.php:95
+msgid "<h2 style=\"margin: 0\" class=\"title\">You have been using <b>%1$s</b> for some time now. Thank you! 💕</h2><p>If you have a minute, can you write a <b><a target=\"_blank\" href=\""
+msgstr "<h2 style=\"margin: 0\" class=\"title\">Has estado usando <b>%1$s</b> desde hace algún tiempo. ¡Gracias! 💕</h2><p>Si tienes un minuto, ¿puedes escribir un <b><a target=\"_blank\" href=\""
+
+#: common/news.php:96 common/ratings.php:114
+msgid "⏰ Remind me later"
+msgstr "⏰ Recuérdamelo más tarde"
+
+#: common/admin.php:236 common/admin.php:248
+msgid "<a target=\"_blank\" href=\"https://meowapps.com\">Get the <u>Pro Version</u></a>"
+msgstr "<a target=\"_blank\" href=\"https://meowapps.com\">Obtén la <u>versión Pro</u></a>"
+
+#: common/admin.php:244
+msgid "<a href=\"admin.php?page=%s_settings\">Settings</a>"
+msgstr "<a href=\"admin.php?page=%s_settings\">Ajustes</a>"
+
+#: common/admin.php:248
+msgid "License Issue"
+msgstr "Emisión de la licencia"
+
+#: classes/core.php:2603 classes/rest.php:1176
+msgid "Option updated."
+msgstr "Opción actualizada."
+
+#. translators: %1$s is the version of the interface; %2$s is a file path.
+#: common/admin.php:581
+msgid "Thanks for using <a href=\"https://meowapps.com\">Meow Apps</a>! This is the Meow Admin %1$s <br /><i>Loaded from %2$s </i>"
+msgstr "¡Gracias por usar <a href=\"https://meowapps.com\">Meow Apps</a>! Esta es la administración de Meow %1$s <br /><i>Cargada desde %2$s</i>"
+
+#: common/admin.php:423
+msgid "Remove the license"
+msgstr "Eliminar la licencia"
+
+#: common/admin.php:230 common/admin.php:247
+msgid "Pro Version"
+msgstr "Versión Pro"
+
+#: common/admin.php:416
+msgid "<p>It looks like you are using the free version of the plugin (<b>%s</b>) but a license for the Pro version was also found. The Pro version might have been replaced by the Free version during an update (might be caused by a temporarily issue). If it is the case, <b>please download it again</b> from the <a target=\"_blank\" href=\"https://meowapps.com\">Meow Store</a>. If you wish to continue using the free version and clear this message, click on this button."
+msgstr "<p>Parece que estás usando la versión gratuita del plugin (<b>%s</b>), pero también se ha encontrado una licencia para la versión Pro. Puede que la versión Pro haya sido reemplazada por la versión gratuita durante una actualización (podría haber sido causado por un problema temporal). Si ese es el caso, <b>por favor, descárgala de nuevo</b> desde la <a target=\"_blank\" href=\"https://meowapps.com\">tienda de Meow</a>. Si deseas seguir usando la versión gratuita y borrar este mensaje, haz clic en este botón."
+
+#: common/admin.php:546
+msgid "<label>Hide <b>Meow Apps</b> Menu</label><br /><small>Hide Meow Apps menu and all its components, for a cleaner admin. This option will be reset if a new Meow Apps plugin is installed.<br /><b>Once activated, an option will be added in your General settings to display it again.</b></small>"
+msgstr "<label>Ocultar el menú de <b>Meow Apps</b></label><br /><small>Oculta el menú de Meow Apps y todos sus componentes para una administración más limpia. Esta opción se restablecerá si se instala un nuevo plugin de Meow Apps.<br /> <b>Una vez activado, se añadirá una opción en tus ajustes generales para mostrarlo de nuevo.</b></small>"
+
+#: classes/core.php:2541 classes/rest.php:1151
+msgid "Force Rename and Numbered Files cannot be used at the same time. Please use Force Rename only when you are trying to repair a broken install. For now, Force Rename has been disabled."
+msgstr "No se pueden utilizar al mismo tiempo el forzar el cambio de nombre y los archivos numerados. Por favor, utiliza el cambio de nombre forzado solo cuando estés tratando de reparar una instalación rota. Por el momento, se ha desactivado el renombramiento forzado."
+
+#: classes/rest.php:1169
+msgid "The option Sync Media Title was turned off since it does not make sense to have it with this Auto-Rename mode."
+msgstr "La opción de sincronizar el título del medio se ha desactivado, ya que no tiene sentido tenerla con este modo de renombrado automático."
+
+#: classes/rest.php:1163
+msgid "The option Sync ALT was turned off since it does not make sense to have it with this Auto-Rename mode."
+msgstr "La opción sincronizar ALT se ha desactivado, ya que no tiene sentido tenerla con este modo de renombrado automático."
+
+#: classes/admin.php:89 classes/ui.php:68 classes/ui.php:113 app/i18n.js:393
+msgid "Renamer"
+msgstr "Renombrador"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: media-file-renamer.php
+msgid "https://meowapps.com"
+msgstr "https://meowapps.com"
+
+#: common/admin.php:456 common/admin.php:457 app/i18n.js:9 app/i18n.js:298
+msgid "Dashboard"
+msgstr "Escritorio"
+
+#. Author of the plugin
+#: media-file-renamer.php
+msgid "Jordy Meow"
+msgstr "Jordy Meow"

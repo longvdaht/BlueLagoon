@@ -1,0 +1,264 @@
+@use "../variables" as *;
+
+// ── Header ──────────────────────────────────────────────────────────────────
+.xclear-app-cards__header {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-bottom: 64px;
+}
+
+.xclear-app-cards__header-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.xclear-app-cards__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #45b5b5;
+    background: #e1f6f8;
+    border: 1px solid #e1f6f8;
+    border-radius: 100px;
+    padding: 4px 12px;
+    width: fit-content;
+}
+
+.xclear-app-cards__badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #45b5b5;
+    flex-shrink: 0;
+}
+
+.xclear-app-cards__heading {
+    font-family: $font-title;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: $color-neutral-1;
+    margin: 0;
+}
+
+.xclear-app-cards__header-desc,
+.xclear-app-cards__header-desc p {
+    font-family: $font-body;
+    color: $color-neutral-2;
+    margin: 0;
+}
+
+.xclear-app-cards__header-desc p + p {
+    margin-top: 16px;
+}
+
+// ── Grid ─────────────────────────────────────────────────────────────────────
+.xclear-app-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: $container-width;
+    margin: 0 auto;
+}
+
+.xclear-app-cards__item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: $color-blue-950;
+    background-size: 100% 60%;
+    background-repeat: no-repeat;
+    background-position: top center;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+    }
+}
+
+.xclear-app-cards__link {
+    display: block;
+    text-decoration: none;
+
+    &:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+.xclear-app-cards__body {
+    position: relative;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-image: linear-gradient(
+        180deg,
+        rgba(6, 44, 49, 0) 0%,
+        #062c31 35.44%
+    );
+}
+
+.xclear-app-cards__btn {
+    margin-top: auto;
+}
+
+.xclear-hl {
+    background: none;
+    color: #45b5b5;
+}
+
+.xclear-app-cards__title {
+    font-family: $font-title;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    color: $white;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.xclear-app-cards__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+
+    svg,
+    i {
+        width: 40px;
+        height: 40px;
+        font-size: 40px;
+    }
+}
+
+.xclear-app-cards__desc {
+    font-family: $font-body;
+    color: $white;
+    margin: 0;
+}
+
+.xclear-app-cards__btn {
+    align-self: flex-start;
+}
+
+// Content position: top
+.xclear-app-cards--content-top {
+    .xclear-app-cards__item {
+        justify-content: flex-start;
+    }
+
+    .xclear-app-cards__body {
+        background-image: linear-gradient(
+            0deg,
+            rgba(6, 44, 49, 0) 0%,
+            #062c31 35.44%
+        );
+    }
+}
+
+.xclear-app-cards--content-bottom_outside {
+    .xclear-app-cards__item {
+        background-image: none !important;
+        background-color: #E0F7FE;
+    }
+
+    .xclear-app-cards__body {
+        background-image: none !important;
+    }
+
+    span.btn.btn-outline.xclear-app-cards__btn {
+        margin-top: 0;
+    }
+
+    .xclear-app-cards__link {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .xclear-app-cards__icon svg,
+    .xclear-app-cards__icon i {
+        width: 44px;
+        height: 44px;
+        font-size: 44px;
+        padding: 8px;
+        background-color: #06AEDD;
+        border-radius: 4px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .xclear-app-cards:not(.xclear-app-cards--content-bottom_outside) .xclear-app-cards__body {
+        min-height: 340px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .xclear-app-cards__heading {
+        font-size: 38px;
+    }
+
+    .xclear-app-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .xclear-app-cards__header {
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .xclear-app-cards__header-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .xclear-app-cards__heading {
+        font-size: 32px;
+    }
+
+    .xclear-app-cards {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .xclear-app-cards__item {
+        flex: 0 0 85%;
+        scroll-snap-align: start;
+        min-height: 360px;
+        background-size: cover;
+    }
+}

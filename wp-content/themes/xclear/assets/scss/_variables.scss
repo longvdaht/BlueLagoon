@@ -1,0 +1,168 @@
+// =============================================================================
+// Design Tokens & Colors - Xclear Theme
+// =============================================================================
+
+// Brand Blue
+$blue-1: #004073;
+$blue-2: #06AEDD;
+$blue-3: #BAEEFD;
+$blue-4: #E0F7FE;
+$blue-5: #F0FBFF;
+
+// Secondary
+$white:    #FFFFFF;
+$sand:     #FCFAF2;
+$charcoal: #727A85;
+$midnight: #002B51;
+
+// Primitive & Semantic
+$neutral-4: #F5F5F5;
+$neutral-5: #FFFFFF;
+$text-primary: #002938;
+$text-primary-dark: #101827;
+$bg-1: #FFFFFF;
+$bg-gray: #F8F8F8;
+
+// Gradients (Optional Usage)
+$gradient-blue-lagoon-dark:  linear-gradient(90deg, #003367 0%, #05D5F3 100%);
+$gradient-blue-lagoon-light: linear-gradient(90deg, #A6D5F2 0%, #DFF1FA 100%);
+$gradient-xpert-series:      linear-gradient(90deg, #508EAE 0%, #051D38 100%);
+$gradient-blue-lagoon-series:linear-gradient(90deg, #5ACDF3 0%, #158ACA 100%);
+$gradient-spa-series:        linear-gradient(90deg, #ACDDDE 0%, #02B5B9 100%);
+$gradient-pool-products:     linear-gradient(90deg, #7295CE 0%, #4057A3 100%);
+
+// Green (Plant / Eco accents)
+$color-green-50:  #E7F2E9;
+$color-green-100: #C5DFC9;
+$color-green-200: #A1CBA7;
+$color-green-300: #7EB886;
+$color-green-400: #65AA6E;
+$color-green-500: #4C9C57;
+$color-green-600: #448E4E;
+$color-green-700: #3B7C43;
+$color-green-800: #336C39;
+$color-green-900: #254D29;
+$color-green-950: #1A341D;
+
+// Backward-compatibility mapped variables
+$bg-5:            $blue-5;
+$color-neutral-1: $text-primary;
+$color-neutral-2: $charcoal;
+$color-neutral-3: #78909C;
+$color-neutral-4: $neutral-4;
+$color-neutral-5: #CFD8DC;
+
+$color-blue-50:  $blue-5;
+$color-blue-100: $blue-4;
+$color-blue-200: $blue-3;
+$color-blue-300: $blue-3;
+$color-blue-400: $blue-2;
+$color-blue-500: $blue-2;
+$color-blue-600: $blue-1;
+$color-blue-700: $blue-1;
+$color-blue-800: $midnight;
+$color-blue-900: $text-primary;
+$color-blue-950: $midnight;
+
+// Typography
+$font-title: 'Google Sans Flex', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-body:  'Google Sans Flex', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+// Layout
+$container-width: 1344px;
+$container-project-width: 832px;
+$container-padding: 16px;
+$media-sm: 576px;
+$media-md: 769px;
+$media-lg: 1024px;
+$media-xl: 1200px;
+
+// =============================================================================
+// CSS Custom Properties (:root)
+// =============================================================================
+:root {
+    // Brand Blue
+    --brand-blue-1: #{$blue-1};
+    --brand-blue-2: #{$blue-2};
+    --brand-blue-3: #{$blue-3};
+    --brand-blue-4: #{$blue-4};
+    --brand-blue-5: #{$blue-5};
+
+    --primitive-brand-blue-blue-1: #{$blue-1};
+    --primitive-brand-blue-blue-2: #{$blue-2};
+    --primitive-brand-blue-blue-3: #{$blue-3};
+    --primitive-brand-blue-blue-4: #{$blue-4};
+    --primitive-brand-blue-blue-5: #{$blue-5};
+
+    // Secondary
+    --secondary-white:    #{$white};
+    --secondary-sand:     #{$sand};
+    --secondary-charcoal: #{$charcoal};
+    --secondary-midnight: #{$midnight};
+
+    --primitive-secondary-white:    #{$white};
+    --primitive-secondary-sand:     #{$sand};
+    --primitive-secondary-charcoal: #{$charcoal};
+    --primitive-secondary-midnight: #{$midnight};
+
+    // Neutral & Semantic
+    --color-primitive-neutral-neutral-4: #{$neutral-4};
+    --color-primitive-neutral-neutral-5: #{$neutral-5};
+    --semantic-text-primary: #{$text-primary};
+    --semantic-background-bg-1: #{$bg-1};
+    --bg-gray: #{$bg-gray};
+
+    // Gradients
+    --gradient-blue-lagoon-dark:   #{$gradient-blue-lagoon-dark};
+    --gradient-blue-lagoon-light:  #{$gradient-blue-lagoon-light};
+    --gradient-xpert-series:       #{$gradient-xpert-series};
+    --gradient-blue-lagoon-series: #{$gradient-blue-lagoon-series};
+    --gradient-spa-series:         #{$gradient-spa-series};
+    --gradient-pool-products:      #{$gradient-pool-products};
+
+    // Typography
+    --font-title: #{$font-title};
+    --font-body:  #{$font-body};
+
+    // Layout
+    --container-width:         #{$container-width};
+    --container-project-width: #{$container-project-width};
+    --container-padding:       #{$container-padding};
+    --media-sm: #{$media-sm};
+    --media-md: #{$media-md};
+    --media-lg: #{$media-lg};
+    --media-xl: #{$media-xl};
+
+    // Compatibility Tokens
+    --white:           #{$white};
+    --bg-5:            #{$blue-5};
+    --color-neutral-1: #{$text-primary};
+    --color-neutral-2: #{$charcoal};
+    --color-neutral-3: #78909C;
+    --color-neutral-4: #{$neutral-4};
+    --color-neutral-5: #CFD8DC;
+
+    --color-blue-50:  #{$blue-5};
+    --color-blue-100: #{$blue-4};
+    --color-blue-200: #{$blue-3};
+    --color-blue-300: #{$blue-3};
+    --color-blue-400: #{$blue-2};
+    --color-blue-500: #{$blue-2};
+    --color-blue-600: #{$blue-1};
+    --color-blue-700: #{$blue-1};
+    --color-blue-800: #{$midnight};
+    --color-blue-900: #{$text-primary};
+    --color-blue-950: #{$midnight};
+
+    --color-green-50:  #{$color-green-50};
+    --color-green-100: #{$color-green-100};
+    --color-green-200: #{$color-green-200};
+    --color-green-300: #{$color-green-300};
+    --color-green-400: #{$color-green-400};
+    --color-green-500: #{$color-green-500};
+    --color-green-600: #{$color-green-600};
+    --color-green-700: #{$color-green-700};
+    --color-green-800: #{$color-green-800};
+    --color-green-900: #{$color-green-900};
+    --color-green-950: #{$color-green-950};
+}

@@ -1,0 +1,289 @@
+# Translation of Plugins - Better Search Replace - Stable (latest release) in Dutch
+# This file is distributed under the same license as the Plugins - Better Search Replace - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2026-07-07 18:19:49+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: GlotPress/4.0.3\n"
+"Language: nl\n"
+"Project-Id-Version: Plugins - Better Search Replace - Stable (latest release)\n"
+
+#: templates/bsr-help.php:75
+msgid "Download System Info"
+msgstr "Systeeminformatie downloaden"
+
+#: includes/class-bsr-admin.php:293
+msgid "Sorry, you are not allowed to view this content."
+msgstr "Je hebt geen toestemming om deze content te bekijken."
+
+#: includes/class-bsr-admin.php:288
+msgid "Security check failed."
+msgstr "Beveiligingscontrole mislukt."
+
+#: includes/class-bsr-admin.php:176
+msgid "Search/Replace Details"
+msgstr "Zoekopdracht/vervang details"
+
+#. translators: 1: Plugin name, 2: Required WordPress version, 3: Current
+#. WordPress version
+#: better-search-replace.php:138
+msgid "<strong>%1$s</strong> requires WordPress <strong>%2$s</strong> or higher. You are currently running WordPress <strong>%3$s</strong>. Please upgrade WordPress to activate this plugin."
+msgstr "<strong>%1$s</strong> vereist WordPress <strong>%2$s</strong> of hoger. Je voert nu WordPress <strong>%3$s</strong> uit. Upgrade WordPress om deze plugin te activeren."
+
+#. translators: 1: Plugin name, 2: Required PHP version, 3: Current PHP version
+#: better-search-replace.php:166
+msgid "<strong>%1$s</strong> requires PHP <strong>%2$s</strong> or higher. You are currently running PHP <strong>%3$s</strong>. Please contact your web host to upgrade PHP to activate this plugin."
+msgstr "<strong>%1$s</strong> vereist PHP <strong>%2$s</strong> of hoger. Je voert nu PHP <strong>%3$s</strong> uit. Neem contact op met je webhost om PHP te upgraden om deze plugin te activeren."
+
+#: includes/class-bsr-admin.php:162
+msgid "Dry Run Details"
+msgstr "Testuitvoering details"
+
+#: templates/bsr-search-replace.php:33
+msgid "Dry Run Notice"
+msgstr "Testuitvoering bericht"
+
+#: includes/class-bsr-plugin-footer.php:94
+msgid "Feedback"
+msgstr "Feedback"
+
+#: includes/class-bsr-plugin-footer.php:87
+msgid "Support"
+msgstr "Ondersteuning"
+
+#: includes/class-bsr-plugin-footer.php:84
+msgid "Documentation"
+msgstr "Documentatie"
+
+#. translators: %1$s is a link to BSR's website, and %2$s is a link to WP
+#. Engine's website.
+#: includes/class-bsr-plugin-footer.php:56
+msgid "%1$s is developed and maintained by %2$s."
+msgstr "%1$s is ontwikkeld en wordt onderhouden door %2$s."
+
+#. Author of the plugin
+#: better-search-replace.php
+msgid "WP Engine"
+msgstr "WP Engine"
+
+#: templates/sidebar.php:49
+msgid "Upgrade Now"
+msgstr "Upgrade nu"
+
+#: templates/sidebar.php:46
+msgid "Get up to <span>50% off</span> your first year!"
+msgstr "Krijg tot <span>50% korting op</span> je eerste jaar!"
+
+#: templates/sidebar.php:42
+msgid "Email support"
+msgstr "Ondersteuning per e-mail"
+
+#: templates/sidebar.php:39
+msgid "Export and import WordPress databases"
+msgstr "WordPress databases exporteren en importeren"
+
+#: templates/sidebar.php:36
+msgid "Migrate full sites including themes, plugins, media, and database"
+msgstr "Migreer volledige sites inclusief thema's, plugins, media en database"
+
+#: templates/sidebar.php:33
+msgid "Use regular expressions for complex string replacements"
+msgstr "Gebruik reguliere uitdrukkingen voor complexe string vervangingen"
+
+#: templates/sidebar.php:30
+msgid "Preview database changes before they are saved"
+msgstr "Bekijk een voorbeeld van database wijzigingen voordat ze worden opgeslagen"
+
+#: templates/sidebar.php:25
+msgid "Upgrade"
+msgstr "Upgrade"
+
+#: templates/bsr-settings.php:47
+msgid "If you notice timeouts or are unable to backup/import the database, try decreasing this value."
+msgstr "Als je time-outs opmerkt of de database niet kan back-uppen/importeren, probeer dan deze waarde te verlagen."
+
+#: templates/bsr-search-replace.php:102
+msgid "Replace GUIDs"
+msgstr "GUID's vervangen"
+
+#: templates/bsr-search-replace.php:80
+msgid "Additional Settings"
+msgstr "Extra instellingen"
+
+#: templates/bsr-search-replace.php:44
+msgid "Search and replace text in the database, including serialized arrays and objects. Be sure to back up your database before running this process."
+msgstr "Zoeken en vervangen van tekst in de database, inclusief geserialiseerde arrays en objecten. Zorg ervoor dat je een back-up maakt van je database voordat je dit proces uitvoert."
+
+#: templates/bsr-help.php:66
+msgid "System Info"
+msgstr "Systeeminfo"
+
+#: templates/bsr-dashboard.php:74
+msgid "Upgrade now and get 50% off"
+msgstr "Upgrade nu en krijg 50% korting"
+
+#. translators: %s: URL to the upgrade page.
+#: includes/class-bsr-admin.php:337
+msgid "<a href=\"%s\" target=\"_blank\">UPGRADE</a> to view details on the exact changes that will be made."
+msgstr "<a href=\"%s\" target=\"_blank\">UPGRADE</a> om details te zien over de exacte veranderingen die zullen worden gemaakt."
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: better-search-replace.php
+msgid "https://bettersearchreplace.com"
+msgstr "https://bettersearchreplace.com"
+
+#: includes/class-bsr-admin.php:355
+msgid " seconds"
+msgstr " seconden"
+
+#: templates/bsr-settings.php:43
+msgid "Max Page Size"
+msgstr "Max pagina grootte"
+
+#: templates/bsr-search-replace.php:125
+msgid "Run Search/Replace"
+msgstr "Zoek/vervang uitvoeren"
+
+#: templates/bsr-search-replace.php:114
+msgid "If checked, no changes will be made to the database, allowing you to check the results beforehand."
+msgstr "Indien ingeschakeld, worden er geen wijzigingen in de database aangebracht, zodat je de resultaten van tevoren kunt controleren."
+
+#: templates/bsr-search-replace.php:113
+msgid "Run as dry run"
+msgstr "Uitvoeren als test"
+
+#: templates/bsr-search-replace.php:103
+msgid "If left unchecked, all database columns titled 'guid' will be skipped."
+msgstr "Indien uitgeschakeld, worden alle databasekolommen met de naam 'guid' overgeslagen."
+
+#: templates/bsr-search-replace.php:92
+msgid "Searches are case-sensitive by default."
+msgstr "Zoekopdrachten zijn standaard hoofdletter gevoelig."
+
+#: templates/bsr-search-replace.php:91
+msgid "Case-Insensitive"
+msgstr "Hoofdletter ongevoelig"
+
+#: templates/bsr-search-replace.php:68
+msgid "Select multiple tables with Ctrl-Click for Windows or Cmd-Click for Mac."
+msgstr "Selecteer meerdere tabellen met Ctrl-klik voor Windows of Cmd-klik voor Mac."
+
+#: templates/bsr-search-replace.php:66
+msgid "Select tables"
+msgstr "Selecteer tabellen"
+
+#: templates/bsr-search-replace.php:58
+msgid "Replace with"
+msgstr "Vervang door"
+
+#: templates/bsr-search-replace.php:53
+msgid "Search for"
+msgstr "Zoek naar"
+
+#. translators: %s: URL to the GitHub repository.
+#: templates/bsr-help.php:55
+msgid "Found a bug or have a feature request? Please submit an issue on <a href=\"%s\">GitHub</a>!"
+msgstr "Heb je een bug gevonden of heb je een functieverzoek? Stuur een verzoek op <a href=\"%s\">GitHub</a>!"
+
+#: templates/bsr-help.php:33
+msgid "Help & Troubleshooting"
+msgstr "Hulp & probleemoplossing"
+
+#: templates/bsr-dashboard.php:88
+msgid "Help"
+msgstr "Help"
+
+#: templates/bsr-dashboard.php:87 templates/bsr-settings.php:34
+msgid "Settings"
+msgstr "Instellingen"
+
+#: templates/bsr-dashboard.php:86 templates/bsr-search-replace.php:39
+msgid "Search/Replace"
+msgstr "Zoek/vervang"
+
+#. translators: %s: table size in megabytes.
+#: includes/class-bsr-db.php:93
+msgid "(%s MB)"
+msgstr "(%s MB)"
+
+#: includes/class-bsr-admin.php:413
+msgid "Upgrade to Pro"
+msgstr "Upgrade naar Pro"
+
+#: includes/class-bsr-admin.php:322
+msgid "Time"
+msgstr "Tijd"
+
+#: includes/class-bsr-admin.php:321
+msgid "Rows Updated"
+msgstr "Rijen geüpdatet"
+
+#: includes/class-bsr-admin.php:320
+msgid "Changes Found"
+msgstr "Gevonden wijzigingen"
+
+#: includes/class-bsr-admin.php:319
+msgid "Table"
+msgstr "Tabel"
+
+#. Plugin Name of the plugin
+#: better-search-replace.php includes/class-bsr-admin.php:92
+msgid "Better Search Replace"
+msgstr "Better Search Replace"
+
+#: includes/class-bsr-admin.php:77
+msgid "Please select the tables that you want to update."
+msgstr "Selecteer de tabellen die je wil updaten."
+
+#: includes/class-bsr-admin.php:76
+msgid "No search string was defined, please enter a URL or string to search for."
+msgstr "Er is geen zoek string gedefinieerd. Voer een URL of string in waarnaar moet worden gezocht."
+
+#. translators: %d: database row number that failed to update.
+#: includes/class-bsr-db.php:341
+msgid "Error updating row: %d."
+msgstr "Fout tijdens updaten van rij: %d."
+
+#. Description of the plugin
+#: better-search-replace.php
+msgid "A small plugin for running a search/replace on your WordPress database."
+msgstr "Een kleine plugin voor het uitvoeren van een zoek/vervang opdracht in je WordPress database."
+
+#: includes/class-bsr-admin.php:78
+msgid "An error occurred processing your request. Try decreasing the \"Max Page Size\", or contact support."
+msgstr "Er is een fout opgetreden bij het verwerken van je aanvraag. Probeer de \"Max. Pagina grootte\" te verlagen of neem contact op met de ondersteuning."
+
+#: templates/sidebar.php:26
+msgid "Gain access to more database and migration features"
+msgstr "Krijg toegang tot meer database en migratie functies"
+
+#. translators: 1: current table number, 2: total number of tables, 3: table
+#. name.
+#: includes/class-bsr-ajax.php:211
+msgid "Processing table %1$d of %2$d: %3$s"
+msgstr "Verwerking tabel %1$d van %2$d: %3$s"
+
+#. translators: 1: tables searched, 2: cells changed, 3: updates, 4: details
+#. URL, 5: Thickbox title attribute.
+#: includes/class-bsr-admin.php:168
+msgid "<p>During the search/replace, <strong>%1$d</strong> tables were searched, with <strong>%2$d</strong> cells changed in <strong>%3$d</strong> updates.</p><p><a href=\"%4$s\" class=\"thickbox\" title=\"%5$s\">Click here</a> for more details.</p>"
+msgstr "Tijdens de zoekopdracht/vervang, werden <p>%1$d<strong> tabellen doorzocht, met </strong>%2$d<strong> cellen gewijzigd in </strong>%3$d<strong> updates.</strong></p><p>Klik hier<a href=\"%4$s\" class=\"thickbox\" title=\"%5$s\"> voor meer details.</a></p>"
+
+#. translators: 1: number of tables, 2: cells found, 3: changes made, 4:
+#. details URL, 5: Thickbox title attribute.
+#: includes/class-bsr-admin.php:154
+msgid "<p><strong>DRY RUN:</strong> <strong>%1$d</strong> tables were searched, <strong>%2$d</strong> cells were found that need to be updated, and <strong>%3$d</strong> changes were made.</p><p><a href=\"%4$s\" class=\"thickbox\" title=\"%5$s\">Click here</a> for more details, or use the form below to run the search/replace.</p>"
+msgstr "<p><strong>TEST UITVOERING:</strong> <strong>%1$d</strong> tabellen zijn doorzocht, <strong>%2$d</strong> cellen zijn gevonden die moeten worden geüpdatet, en <strong>%3$d</strong> wijzigingen zijn aangebracht.</p><p><a href=\"%4$s\" class=\"thickbox\" title=\"%5$s\">Klik hier</a> voor meer details, of gebruik het formulier hieronder om de zoekopdracht/vervangingsactie uit te voeren.</p>"
+
+#. translators: %s: URL to the upgrade page.
+#: templates/bsr-help.php:44
+msgid "<a href=\"%s\" style=\"font-weight:bold;\" target=\"_blank\" rel=\"noopener noreferrer\">Upgrade</a> to gain access to premium features and priority email support."
+msgstr "<a href=\"%s\" style=\"font-weight:bold;\" target=\"_blank\" rel=\"noopener noreferrer\">Upgrade</a> om toegang te krijgen tot premiumfuncties en prioritaire e-mailondersteuning."
+
+#: includes/class-bsr-admin.php:79
+msgid "Processing..."
+msgstr "Aan het verwerken..."
