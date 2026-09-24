@@ -26,18 +26,16 @@
     letter-spacing: -0.01em;
     text-transform: uppercase;
     color: $color-blue-700;
-    background: $color-blue-50;
-    border: 1px solid $color-blue-50;
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 4px 0;
     width: fit-content;
 }
 
 .xclear-uvc-guide__badge-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background-color: $color-blue-700;
+    border-radius: 0;
+    background-color: $blue-2;
     flex-shrink: 0;
 }
 

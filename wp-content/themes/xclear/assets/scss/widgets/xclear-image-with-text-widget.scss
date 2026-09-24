@@ -12,27 +12,26 @@
 
         &__badge {
             position: relative;
-            color: var(--color-blue-700);
+            color: $midnight;
             font-family: var(--font-body);
             font-weight: 500;
             font-size: 16px;
             line-height: 150%;
             letter-spacing: -.01em;
             border-radius: 99px;
-            background: var(--color-blue-50);
             width: fit-content;
-            padding: 4px 12px 4px 26px;
+            padding: 4px 12px 4px 12px;
             margin: 0 0 16px;
 
             &:before {
                 content: '';
                 width: 6px;
                 height: 6px;
-                border-radius: 50%;
-                background: var(--color-blue-700);
+                border-radius: 0;
+                background: $blue-2;
                 position: absolute;
                 top: 50%;
-                left: 12px;
+                left: 0;
                 transform: translateY(-50%);
             }
         }

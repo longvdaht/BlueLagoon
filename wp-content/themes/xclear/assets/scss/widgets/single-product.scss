@@ -17,15 +17,15 @@
             line-height: 160%;
             text-decoration: none;
             letter-spacing: -0.01em;
-            color: $color-neutral-1;
+            color: $midnight;
 
             &:hover {
-                color: $color-neutral-1;
+                color: $midnight;
             }
         }
 
         &-sep {
-            color: $color-neutral-4;
+            color: $color-neutral-2;
             user-select: none;
         }
 
@@ -108,7 +108,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: $color-neutral-2;
+        color: $charcoal;
         padding: 0;
         border-radius: 50%;
         transition:
@@ -116,7 +116,7 @@
             color 0.15s ease;
 
         &:hover {
-            color: $color-neutral-1;
+            color: $midnight;
         }
 
         &:disabled {
@@ -186,14 +186,14 @@
         font-size: 30px;
         line-height: 38px;
         letter-spacing: -0.01em;
-        color: $color-blue-700;
+        color: $midnight;
         margin: 0;
     }
 
     &__desc {
         font-size: 14px;
         line-height: 150%;
-        color: $color-neutral-2;
+        color: $charcoal;
         margin: 0;
     }
 
@@ -213,7 +213,7 @@
         font-size: 20px;
         line-height: 28px;
         letter-spacing: -0.1px;
-        color: $color-neutral-1;
+        color: $midnight;
         margin: 0;
     }
 
@@ -255,7 +255,7 @@
                     flex-shrink: 0;
                     width: 20px;
                     height: 20px;
-                    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIxLjUzMSA3LjI4MTA0TDkuNTMxMDQgMTkuMjgxQzkuNDYxMzkgMTkuMzUwOCA5LjM3ODY3IDE5LjQwNjEgOS4yODc2MiAxOS40NDM4QzkuMTk2NTcgMTkuNDgxNiA5LjA5ODk4IDE5LjUwMSA5LjAwMDQyIDE5LjUwMUM4LjkwMTg2IDE5LjUwMSA4LjgwNDI2IDE5LjQ4MTYgOC43MTMyMSAxOS40NDM4QzguNjIyMTYgMTkuNDA2MSA4LjUzOTQ1IDE5LjM1MDggOC40Njk3OSAxOS4yODFMMy4yMTk3OSAxNC4wMzFDMy4wNzkwNiAxMy44OTAzIDMgMTMuNjk5NCAzIDEzLjUwMDRDMyAxMy4zMDE0IDMuMDc5MDYgMTMuMTEwNSAzLjIxOTc5IDEyLjk2OThDMy4zNjA1MiAxMi44MjkxIDMuNTUxMzkgMTIuNzUgMy43NTA0MiAxMi43NUMzLjk0OTQ0IDEyLjc1IDQuMTQwMzEgMTIuODI5MSA0LjI4MTA0IDEyLjk2OThMOS4wMDA0MiAxNy42OTAxTDIwLjQ2OTggNi4yMTk3OUMyMC42MTA1IDYuMDc5MDYgMjAuODAxNCA2IDIxLjAwMDQgNkMyMS4xOTk0IDYgMjEuMzkwMyA2LjA3OTA2IDIxLjUzMSA2LjIxOTc5QzIxLjY3MTggNi4zNjA1MiAyMS43NTA4IDYuNTUxMzkgMjEuNzUwOCA2Ljc1MDQyQzIxLjc1MDggNi45NDk0NCAyMS42NzE4IDcuMTQwMzEgMjEuNTMxIDcuMjgxMDRaIiBmaWxsPSIjM0I4RjlBIi8+Cjwvc3ZnPgo=");
+                    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M21.531%207.28104L9.53104%2019.281C9.46139%2019.3508%209.37867%2019.4061%209.28762%2019.4438C9.19657%2019.4816%209.09898%2019.501%209.00042%2019.501C8.90186%2019.501%208.80426%2019.4816%208.71321%2019.4438C8.62216%2019.4061%208.53945%2019.3508%208.46979%2019.281L3.21979%2014.031C3.07906%2013.8903%203%2013.6994%203%2013.5004C3%2013.3014%203.07906%2013.1105%203.21979%2012.9698C3.36052%2012.8291%203.55139%2012.75%203.75042%2012.75C3.94944%2012.75%204.14031%2012.8291%204.28104%2012.9698L9.00042%2017.6901L20.4698%206.21979C20.6105%206.07906%2020.8014%206%2021.0004%206C21.1994%206%2021.3903%206.07906%2021.531%206.21979C21.6718%206.36052%2021.7508%206.55139%2021.7508%206.75042C21.7508%206.94944%2021.6718%207.14031%2021.531%207.28104Z%22%20fill%3D%22%2306AEDD%22%2F%3E%0A%3C%2Fsvg%3E%0A");
                     background-size: 100%;
                 }
             }
@@ -345,19 +345,19 @@
         border: none;
         border-bottom: 3px solid transparent;
         margin-bottom: -1px;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 1.6;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
         letter-spacing: -0.01em;
-        color: $color-neutral-1;
+        color: $midnight;
         cursor: pointer;
         white-space: nowrap;
         transition: color 0.15s ease;
         font-family: var(--font-body);
 
         &.active {
-            color: $color-neutral-1;
-            border-bottom-color: $color-neutral-1;
+            color: $midnight;
+            border-bottom-color: $midnight;
         }
 
         &:hover:not(.active) {
@@ -406,8 +406,8 @@
             }
 
             th {
-                font-weight: 600;
-                color: $color-neutral-1;
+                font-weight: 700;
+                color: $midnight;
             }
 
             tr:nth-child(odd) td {

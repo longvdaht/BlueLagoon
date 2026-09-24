@@ -192,14 +192,14 @@ if (! empty($installation_videos)) {
             <?php endif; ?>
 
             <div class="product-detail__ctas">
-                <a href="<?php echo esc_url($request_info_url); ?>" class="btn btn-secondary product-detail__cta-full">
+                <a href="<?php echo esc_url($request_info_url); ?>" class="btn product-detail__cta-full">
                     <?php esc_html_e('Request More Information', 'xclear'); ?>
                 </a>
                 <div class="product-detail__cta-row">
-                    <a href="<?php echo esc_url($buy_parts_url); ?>" class="btn btn-light-green">
+                    <a href="<?php echo esc_url($buy_parts_url); ?>" class="btn btn-white border-pri">
                         <?php esc_html_e('Buy spare parts', 'xclear'); ?>
                     </a>
-                    <a href="<?php echo esc_url($become_dealer_url); ?>" class="btn btn-light-green">
+                    <a href="<?php echo esc_url($become_dealer_url); ?>" class="btn btn-white border-pri">
                         <?php esc_html_e('Become a Dealer', 'xclear'); ?>
                     </a>
                 </div>

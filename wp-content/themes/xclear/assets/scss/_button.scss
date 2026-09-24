@@ -122,6 +122,17 @@
         color: var(--primitive-secondary-midnight, #002B51);
         border: 1px solid #ffffff;
 
+        &.border-pri{
+            border: 1px solid var(--primitive-secondary-midnight, #002B51);
+
+            &:hover {
+                background-color: var(--primitive-secondary-midnight, #002B51);
+                border-color: var(--primitive-secondary-midnight, #002B51);
+                color: var(--secondary-white, #004073);
+            }
+
+        }
+
         &:hover {
             background-color: var(--primitive-brand-blue-blue-5, #F0FBFF);
             border-color: var(--primitive-brand-blue-blue-5, #F0FBFF);

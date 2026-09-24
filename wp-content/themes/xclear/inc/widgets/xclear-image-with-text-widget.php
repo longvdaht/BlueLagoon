@@ -211,6 +211,28 @@ class XclearImageWithTextWidget extends \Elementor\Widget_Base
             ]
         );
 
+        $this->add_control(
+            'acc_icon',
+            [
+                'label'       => esc_html__('Accordion Icon', 'xclear'),
+                'type'        => \Elementor\Controls_Manager::MEDIA,
+                'selectors'   => [
+                    '{{WRAPPER}} .xclear-img-with-text__acc__title:after' => 'background-image: url("{{URL}}");',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'acc_icon_open',
+            [
+                'label'       => esc_html__('Accordion Icon Open', 'xclear'),
+                'type'        => \Elementor\Controls_Manager::MEDIA,
+                'selectors'   => [
+                    '{{WRAPPER}} .xclear-img-with-text__acc__item.active .xclear-img-with-text__acc__title:after' => 'background-image: url("{{URL}}");',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -250,7 +272,6 @@ class XclearImageWithTextWidget extends \Elementor\Widget_Base
             'default'   => '#3B8F9A',
             'selectors' => [
                 '{{WRAPPER}} .xclear-img-with-text__badge'        => self::COLOR_VALUE,
-                '{{WRAPPER}} .xclear-img-with-text__badge:before' => 'background-color: {{VALUE}};',
             ],
         ]);
 
@@ -286,6 +307,7 @@ class XclearImageWithTextWidget extends \Elementor\Widget_Base
             'separator' => 'before',
             'selectors' => [
                 '{{WRAPPER}} .xclear-img-with-text__title .xclear-hl' => self::COLOR_VALUE,
+                '{{WRAPPER}} .xclear-img-with-text__badge:before' => 'background-color: {{VALUE}};',
             ],
         ]);
 

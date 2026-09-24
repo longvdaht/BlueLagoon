@@ -248,7 +248,6 @@ class XclearUvcGuideWidget extends \Elementor\Widget_Base
             'type'      => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 '{{WRAPPER}} .xclear-uvc-guide__badge'     => self::COLOR_VALUE,
-                '{{WRAPPER}} .xclear-uvc-guide__badge-dot' => 'background-color: {{VALUE}};',
             ],
         ]);
 
@@ -277,6 +276,7 @@ class XclearUvcGuideWidget extends \Elementor\Widget_Base
             'separator' => 'before',
             'selectors' => [
                 '{{WRAPPER}} .xclear-uvc-guide__heading .xclear-hl' => self::COLOR_VALUE,
+                '{{WRAPPER}} .xclear-uvc-guide__badge-dot' => 'background-color: {{VALUE}};',
             ],
         ]);
 
