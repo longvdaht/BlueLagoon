@@ -21,17 +21,17 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--color-blue-700);
+    color: $midnight;
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 16px;
     line-height: 150%;
     letter-spacing: -.01em;
     text-transform: uppercase;
-    background-color: var(--color-blue-50);
-    border: 1px solid var(--color-blue-50);
+    //background-color: var(--color-blue-50);
+    //border: 1px solid var(--color-blue-50);
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 0;
     margin: 0 0 16px;
     width: fit-content;
 }
@@ -39,8 +39,8 @@
 .xclear-faq__badge-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background-color: var(--color-blue-700);
+    border-radius: 0%;
+    background-color: $blue-2;
     flex-shrink: 0;
 }
 
@@ -50,7 +50,7 @@
     font-size: 30px;
     font-weight: 500;
     line-height: 38px;
-    color: $color-neutral-1;
+    color: $midnight;
     letter-spacing: -.01em;
     margin: 0 0 28px;
 }
@@ -61,7 +61,7 @@
     font-weight: 400;
     line-height: 160%;
     letter-spacing: -.01em;
-    color: var(--color-neutral-2);
+    color: $charcoal;
     margin: 0 0 28px;
 }
 
@@ -82,16 +82,16 @@
     font-weight: 500;
     line-height: 150%;
     letter-spacing: -.01em;
-    color: $color-neutral-1;
+    color: $midnight;
     text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
-        color: $color-blue-700;
+        color: $blue-2;
     }
 
     &.is-active {
-        color: $color-blue-700;
+        color: $blue-2;
     }
 }
 
@@ -128,7 +128,7 @@
     line-height: 28px;
     letter-spacing: -.01em;
     font-weight: 500;
-    color: $color-blue-700;
+    color: $blue-2;
     margin: 0;
     padding: 16px;
 
@@ -156,7 +156,7 @@
 .xclear-faq__question-text {
     display: block;
     position: relative;
-    color: var(--color-neutral-1);
+    color: $midnight;
     font-family: var(--font-title);
     font-weight: 500;
     font-size: 16px;
@@ -191,7 +191,7 @@
 
 // Active state: show check, hide chevron
 .xclear-faq__item.is-active {
-    background-color: #F0F8FA;
+    background-color: $blue-5;
 
     .xclear-faq__question-text::after {
         transform: rotate(90deg);

@@ -22,36 +22,36 @@
     gap: 8px;
     font-weight: 500;
     text-transform: uppercase;
-    color: $color-blue-700;
-    background: $color-blue-50;
-    border: 1px solid $color-blue-50;
+    color: $midnight;
+    //background: $color-blue-50;
+    //border: 1px solid $color-blue-50;
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 4px 0;
     width: fit-content;
 }
 
 .xclear-uvc-how-it-works__badge-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background-color: $color-blue-700;
+    border-radius: 0;
+    background-color: $blue-2;
     flex-shrink: 0;
 }
 
 .xclear-uvc-how-it-works__heading {
     font-size: 28px;
     line-height: 1.2;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
 .xclear-uvc-how-it-works__heading .xclear-hl {
     background: none;
-    color: $color-blue-600;
+    color: $blue-2;
 }
 
 .xclear-uvc-how-it-works__desc {
-    color: $color-neutral-2;
+    color: $charcoal;
     margin: 0;
     margin-top: 12px;
 }
@@ -109,8 +109,8 @@
     width: 44px;
     height: 44px;
     border-radius: 8px;
-    background-color: $color-blue-50;
-    color: $color-neutral-1;
+    background-color: $blue-2;
+    color: $white;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,13 +129,13 @@
     font-size: 20px;
     line-height: 28px;
     font-weight: 500;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
 .xclear-uvc-how-it-works__step-desc {
     max-width: 304px;
-    color: $color-neutral-2;
+    color: $charcoal;
     margin: 0;
 }
 
@@ -148,7 +148,7 @@
 
 .xclear-uvc-how-it-works__tips-title {
     font-weight: 500;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
@@ -182,7 +182,7 @@
 }
 
 .xclear-uvc-how-it-works__tip-text {
-    color: $color-neutral-2;
+    color: $charcoal;
     margin: 0;
 }
 

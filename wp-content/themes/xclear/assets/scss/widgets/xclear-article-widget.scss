@@ -16,7 +16,7 @@
     line-height: 32px;
     letter-spacing: -.01em;
     font-weight: 500;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
     transition: opacity 0.2s ease;
 }
@@ -39,14 +39,14 @@
     line-height: 150%;
     letter-spacing: -.01em;
     font-weight: 400;
-    color: $color-neutral-1;
+    color: $midnight;
     background: transparent;
     border: 1px solid $color-neutral-5;
     border-top-left-radius: 6px;
     border-bottom-left-radius: 6px;
 
     &::placeholder {
-        color: $color-neutral-2;
+        color: $charcoal;
     }
 }
 
@@ -67,7 +67,7 @@
     }
 
     &:hover {
-        color: $color-neutral-1;
+        color: $midnight;
     }
 }
 
@@ -85,7 +85,7 @@
     transition: background-color 0.2s ease;
 
     &:hover {
-        background: $color-neutral-2;
+        background: $blue-2;
     }
 }
 
@@ -110,7 +110,7 @@
     line-height: 28px;
     letter-spacing: -.01em;
     font-weight: 500;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0 0 24px;
 }
 
@@ -136,7 +136,7 @@
     line-height: 150%;
     letter-spacing: -.01em;
     font-weight: 500;
-    color: $color-neutral-1;
+    color: $midnight;
     padding: 0;
     text-align: left;
     transition: color 0.2s ease;
@@ -145,23 +145,23 @@
     &::before {
         content: "›";
         font-size: 16px;
-        color: $color-neutral-1;
+        color: $midnight;
         transition: color 0.2s ease;
     }
 
     &:hover {
-        color: $color-blue-700;
+        color: $blue-2;
 
         &::before {
-            color: $color-blue-700;
+            color: $blue-2;
         }
     }
 
     &.is-active {
-        color: $color-blue-700;
+        color: $blue-2;
 
         &::before {
-            color: $color-blue-700;
+            color: $blue-2;
         }
     }
 }
@@ -187,10 +187,9 @@ a.xclear-article__card {
     text-decoration: none;
     color: inherit;
     background: #fff;
-    box-shadow: rgba(0, 0, 0, 0.03) 0px 8px 20px 15px;
+    box-shadow: 0 8px 20px 15px #00000008;
     cursor: pointer;
-    background: rgb(255, 255, 255);
-    border-radius: 16px;
+    border-radius: 4px;
     overflow: hidden;
     outline: none;
     transition: box-shadow 0.3s, transform 0.3s;
@@ -204,10 +203,10 @@ a.xclear-article__card {
 .xclear-article__card-thumb {
     position: relative;
     width: 100%;
-    aspect-ratio: 346 / 240;
+    aspect-ratio: 418 / 300;
     overflow: hidden;
     background: $color-neutral-5;
-    border-radius: 12px;
+    border-radius: 4px;
 
     img {
         width: 100%;
@@ -228,17 +227,17 @@ a.xclear-article__card {
     line-height: 28px;
     font-weight: 500;
     letter-spacing: -.01em;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
 .xclear-article__card-excerpt {
     font-family: $font-body;
-    font-size: 14px;
-    line-height: 160%;
+    font-size: 16px;
+    line-height: 150%;
     letter-spacing: -.01em;
     font-weight: 400;
-    color: $color-neutral-2;
+    color: $charcoal;
     margin: 12px 0 0;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -265,7 +264,7 @@ a.xclear-article__card {
     width: 36px;
     height: 36px;
     border: 3px solid $color-neutral-5;
-    border-top-color: $color-neutral-1;
+    border-top-color: $midnight;
     border-radius: 50%;
     animation: articleSpin 0.8s linear infinite;
 }

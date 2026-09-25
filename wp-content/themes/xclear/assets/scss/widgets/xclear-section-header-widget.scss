@@ -19,19 +19,19 @@
     font-weight: 500;
     letter-spacing: -.01em;
     text-transform: uppercase;
-    color: $color-blue-700;
-    background: $color-blue-50;
-    border: 1px solid $color-blue-50;
+    color: $midnight;
+    //background: $color-blue-50;
+    //border: 1px solid $color-blue-50;
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 0;
     width: fit-content;
 }
 
 .xclear-section-header__badge-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background-color: $color-blue-700;
+    border-radius: 0;
+    background-color: $blue-2;
     flex-shrink: 0;
 }
 
@@ -40,14 +40,14 @@
     font-size: 30px;
     line-height: 38px;
     letter-spacing: -.01em;
-    color: $color-neutral-1;
+    color: $midnight;
     font-weight: 500;
     margin: 0;
 }
 
 .xclear-hl {
     background: none;
-    color: var(--color-blue-600);
+    color: $blue-2;
 }
 
 .xclear-section-header__desc {
@@ -55,7 +55,7 @@
     font-size: 16px;
     line-height: 150%;
     letter-spacing: -.01em;
-    color: $color-neutral-2;
+    color: $charcoal;
     max-width: 641px;
     width: 100%;
     margin: 28px auto 0;

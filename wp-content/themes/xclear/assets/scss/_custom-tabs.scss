@@ -39,14 +39,14 @@
             .e-n-tab-title-text {
                 font-family: $font-title;
                 font-size: 16px;
-                color: $color-neutral-1;
-                font-weight: 700;
+                color: $midnight;
+                font-weight: 600;
                 line-height: 150%;
                 letter-spacing: -.01em;
             }
 
             &:hover {
-                color: $color-neutral-1;
+                color: $midnight;
                 background: transparent;
             }
 
@@ -56,7 +56,7 @@
             }
 
             &[aria-selected="true"] {
-                color: $color-neutral-1;
+                color: $midnight;
                 background: transparent !important;
                 margin: 0 !important;
             }
@@ -74,7 +74,7 @@
             }
 
             &[aria-selected="true"]::after {
-                background-color: $color-neutral-1;
+                background-color: $midnight;
             }
 
             .e-n-tab-icon {
@@ -117,7 +117,7 @@
             //     }
 
             //     &[aria-selected="true"] {
-            //         border-bottom-color: $color-neutral-1;
+            //         border-bottom-color: $midnight;
             //     }
             // }
         }

@@ -7,7 +7,7 @@
     padding-bottom: 40px;
 
     .post-title {
-        color: var(--color-neutral-1);
+        color: $midnight;
         font-family: var(--font-title);
         font-weight: 500;
         font-size: 30px;
@@ -27,17 +27,19 @@
         .post-category a,
         .post-date {
             display: inline-block;
-            color: var(--color-neutral-1);
+            color: $midnight;
             font-family: var(--font-body);
             font-weight: 500;
-            font-size: 14px;
-            line-height: 160%;
+            font-size: 16px;
+            line-height: 150%;
             letter-spacing: -.01em;
+            text-transform: capitalize;
         }
 
         .post-category a,
         .post-date {
-            color: var(--color-neutral-2);
+            color: $charcoal;
+            font-weight: 400;
         }
 
         .post-category a {
@@ -46,10 +48,6 @@
             &:hover {
                 text-decoration: underline;
             }
-        }
-
-        .post-author {
-            font-weight: 700;
         }
 
         .meta-separator {
@@ -62,20 +60,20 @@
 
     .post-content {
         h2, h3, h4, h5 {
-            color: var(--color-neutral-1);
+            color: $midnight;
             font-family: var(--font-title);
             font-weight: 500;
             margin: 24px 0;
         }
         
         p {
-            color: var(--color-neutral-2);
+            color: $charcoal;
             font-family: var(--font-body);
             font-weight: 400;
-            font-size: 14px;
-            line-height: 160%;
+            font-size: 16px;
+            line-height: 150%;
             letter-spacing: -.01em;
-            margin: 0 0 24px;
+            margin: 0 0 32px;
 
             &:last-child {
                 margin: 0;
@@ -87,6 +85,11 @@
             margin: 0 auto;
         }
 
+        .post-thumbnail{
+            display: flex;
+            margin-bottom: 32px;
+        }
+
         blockquote {
             padding: 16px 0;
             margin: 24px 0;
@@ -94,11 +97,11 @@
             > p {
                 display: flex;
                 position: relative;
-                color: var(--color-neutral-2);
+                color: $midnight;
                 font-family: var(--font-body);
                 font-weight: 500;
-                font-size: 14px;
-                line-height: 160%;
+                font-size: 16px;
+                line-height: 150%;
                 letter-spacing: -.01em;
                 padding-left: 50.09px;
 

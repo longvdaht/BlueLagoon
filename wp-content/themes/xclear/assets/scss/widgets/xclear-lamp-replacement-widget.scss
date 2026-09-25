@@ -22,36 +22,36 @@
     gap: 8px;
     font-weight: 500;
     text-transform: uppercase;
-    color: $color-blue-700;
-    background: $color-blue-50;
-    border: 1px solid $color-blue-50;
+    color: $midnight;
+    //background: $color-blue-50;
+    //border: 1px solid $color-blue-50;
     border-radius: 99px;
-    padding: 4px 12px;
+    padding: 4px 0;
     width: fit-content;
 }
 
 .xclear-lamp-replacement__badge-dot {
     width: 6px;
     height: 6px;
-    border-radius: 50%;
-    background-color: $color-blue-700;
+    border-radius: 0;
+    background-color: $blue-2;
     flex-shrink: 0;
 }
 
 .xclear-lamp-replacement__heading {
     font-size: 38px;
     line-height: 1.2;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
 .xclear-lamp-replacement__heading .xclear-hl {
     background: none;
-    color: $color-blue-600;
+    color: $blue-2;
 }
 
 .xclear-lamp-replacement__desc {
-    color: $color-neutral-2;
+    color: $charcoal;
 
     p {
         margin-top: 12px;
@@ -73,9 +73,8 @@
 // ── Card ──────────────────────────────────────────────────────────────────────
 .xclear-lamp-replacement__card {
     background-color: $white;
-    max-height: 484px;
-    border-radius: 16px;
-    box-shadow: 0px 8px 20px 15px #00000008;
+    max-height: 436px;
+    border-radius: 8px;
     overflow: hidden;
     text-decoration: none;
     color: inherit;
@@ -84,7 +83,6 @@
 }
 
 a.xclear-lamp-replacement__card {
-    box-shadow: 0px 8px 20px 15px #00000008;
     transition: transform 0.3s ease;
 
     &:hover {
@@ -94,47 +92,46 @@ a.xclear-lamp-replacement__card {
 
 // ── Card image ────────────────────────────────────────────────────────────────
 .xclear-lamp-replacement__card-image {
-    padding: 12px;
-    aspect-ratio: 4 / 3;
-    max-height: 384px;
+    padding: 0;
+    aspect-ratio: 436 / 280;
+    max-height: 280px;
     overflow: hidden;
 
     img {
         width: 100%;
         height: 100%;
-        background-color: #F5F5F5;
+        background-color: #E0F7FE;
         object-fit: cover;
         display: block;
-        border-radius: 12px;
+        border-radius: 8px;
     }
 }
 
 .xclear-lamp-replacement__card-image-placeholder {
     width: 100%;
     height: 100%;
-    background-color: #F5F5F5;
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 // ── Card body ─────────────────────────────────────────────────────────────────
 .xclear-lamp-replacement__card-body {
-    padding: 4px 28px 28px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 20px;
 }
 
 .xclear-lamp-replacement__card-title {
     font-size: 20px;
     font-weight: 500;
     line-height: 32px;
-    color: $color-neutral-1;
+    color: $midnight;
     margin: 0;
 }
 
 .xclear-lamp-replacement__card-desc {
     font-size: 14px;
-    color: $color-neutral-2;
+    color: $charcoal;
     margin: 0;
 }
 

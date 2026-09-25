@@ -66,7 +66,7 @@
 
 // ── Card (shared) ─────────────────────────────────────────────────────────────
 .xclear-industry-cards__card {
-    border-radius: 12px;
+    border-radius: 4px;
     overflow: hidden;
     text-decoration: none;
     min-height: 80px;
@@ -196,7 +196,6 @@ a.xclear-industry-cards__card--cta {
 
     .xclear-industry-cards__card {
         min-height: 96px;
-        border-radius: 16px;
     }
 
     .xclear-industry-cards__card--cta {
