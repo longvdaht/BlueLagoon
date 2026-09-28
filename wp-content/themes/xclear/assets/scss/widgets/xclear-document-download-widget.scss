@@ -19,7 +19,7 @@
             width: 560px;
             max-width: 100%;
             background: $white;
-            border-radius: 16px;
+            border-radius: 4px;
             box-shadow: 0px 8px 20px 15px #00000008;
         }
 
@@ -55,17 +55,21 @@
         }
 
         &__name {
-            color: var(--color-neutral-1);
+            color: $midnight;
             font-weight: 500;
-            font-size: 20px;
-            line-height: 1.4;
-            margin: 0;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0 0 4px;
+            letter-spacing: -1%;
         }
 
         &__size {
-            color: var(--color-neutral-2);
+            color: $charcoal;
             font-weight: 500;
             margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: -1%;
         }
 
         // ── Right: download button ───────────────────────────────────────────
@@ -76,7 +80,7 @@
             gap: 8px;
             padding: 16px 15px;
             min-height: 40px;
-            border-radius: 12px;
+            border-radius: 4px;
             background: var(--color-blue-50);
             color: var(--color-blue-700);
             white-space: nowrap;
@@ -113,7 +117,7 @@
         }
 
         &__btn {
-            padding: 8px 12px;
+            padding: 5px 11px;
         }
 
         &__btn-text {
