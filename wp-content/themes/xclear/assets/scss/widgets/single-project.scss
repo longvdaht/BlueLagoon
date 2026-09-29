@@ -8,7 +8,7 @@
     padding-bottom: 40px;
 
     .project-title {
-        color: var(--color-neutral-1);
+        color: $midnight;
         font-family: var(--font-title);
         font-weight: 500;
         font-size: 30px;
@@ -31,25 +31,22 @@
         .project-info-label,
         .project-info-value {
             display: inline-block;
-            color: var(--color-neutral-1);
+            color: $charcoal;
             font-family: var(--font-body);
-            font-size: 14px;
-            line-height: 160%;
+            font-size: 16px;
+            line-height: 150%;
             letter-spacing: -.01em;
-        }
-
-        .project-info-label {
-            font-weight: 700;
         }
 
         .project-info-value {
             font-weight: 400;
+            color: $midnight;
         }
     }
 
     .project-content {
         h2, h3, h4, h5 {
-            color: var(--color-neutral-1);
+            color: $midnight;
             font-family: var(--font-title);
             font-weight: 500;
             margin: 24px 0;
@@ -59,8 +56,8 @@
             color: var(--color-neutral-2);
             font-family: var(--font-body);
             font-weight: 400;
-            font-size: 14px;
-            line-height: 160%;
+            font-size: 16px;
+            line-height: 150%;
             letter-spacing: -.01em;
             margin: 0 0 24px;
 
@@ -120,7 +117,7 @@
         }
 
         a {
-            color: var(--color-blue-500);
+            color: $blue-2;
             font-family: var(--font-body);
             font-weight: 500;
             font-size: 16px;
