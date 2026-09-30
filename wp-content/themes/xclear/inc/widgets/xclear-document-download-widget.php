@@ -27,9 +27,18 @@ class XclearDocumentDownloadWidget extends \Elementor\Widget_Base
         return ['xclear-widgets'];
     }
 
+    public function get_script_depends()
+    {
+        return class_exists('DFlip') ? ['dflip-script'] : [];
+    }
+
     public function get_style_depends()
     {
-        return ['xclear-document-download-widget-css'];
+        $styles = ['xclear-document-download-widget-css'];
+        if (class_exists('DFlip')) {
+            $styles[] = 'dflip-style';
+        }
+        return $styles;
     }
 
     private function registerDocumentsSection(): void
@@ -330,6 +339,12 @@ class XclearDocumentDownloadWidget extends \Elementor\Widget_Base
         if (empty($settings['documents'])) {
             return;
         }
+
+        $has_dflip = class_exists('DFlip');
+        if ($has_dflip) {
+            wp_enqueue_script('dflip-script');
+            wp_enqueue_style('dflip-style');
+        }
     ?>
         <div class="xclear-doc-download">
             <?php foreach ($settings['documents'] as $item) : ?>
@@ -337,11 +352,43 @@ class XclearDocumentDownloadWidget extends \Elementor\Widget_Base
                 $attachment_id = ! empty($item['doc_file']['id']) ? absint($item['doc_file']['id']) : 0;
                 $url = ! empty($item['doc_file']['url']) ? $item['doc_file']['url'] : '#';
                 $file_size = '';
+                $is_pdf = false;
+
                 if ($attachment_id) {
                     $file_path = get_attached_file($attachment_id);
                     if ($file_path && file_exists($file_path)) {
                         $file_size = size_format(filesize($file_path));
                     }
+                    $mime = get_post_mime_type($attachment_id);
+                    $is_pdf = ($mime === 'application/pdf');
+                }
+
+                if (! $is_pdf && ! empty($url) && $url !== '#') {
+                    $url_path = wp_parse_url($url, PHP_URL_PATH);
+                    if ($url_path) {
+                        $ext = strtolower(pathinfo($url_path, PATHINFO_EXTENSION));
+                        $is_pdf = ($ext === 'pdf');
+                    }
+                }
+
+                $btn_classes = ['xclear-doc-download__btn'];
+                $btn_attrs   = [
+                    'href'   => esc_url($url),
+                    'target' => '_blank',
+                    'rel'    => 'noopener noreferrer',
+                ];
+
+                if ($has_dflip && $is_pdf) {
+                    $btn_classes[] = '_df_custom';
+                    $btn_classes[] = 'df-element';
+                    $btn_attrs['data-df-lightbox'] = 'custom';
+                    $btn_attrs['data-df-source']   = esc_url($url);
+                    $btn_attrs['source']           = esc_url($url);
+                }
+
+                $attrs_html = '';
+                foreach ($btn_attrs as $attr_key => $attr_val) {
+                    $attrs_html .= ' ' . esc_attr($attr_key) . '="' . esc_attr($attr_val) . '"';
                 }
                 ?>
                 <div class="xclear-doc-download__item">
@@ -362,10 +409,7 @@ class XclearDocumentDownloadWidget extends \Elementor\Widget_Base
                             <?php endif; ?>
                         </div>
                     </div>
-                    <a
-                        href="<?php echo esc_url($url); ?>"
-                        class="xclear-doc-download__btn"
-                        download>
+                    <a class="<?php echo esc_attr(implode(' ', $btn_classes)); ?>"<?php echo $attrs_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                         <?php if (! empty($button_icon_url)) : ?>
                             <img src="<?php echo esc_url($button_icon_url); ?>" alt="" class="xclear-doc-download__btn-icon-img">
                         <?php else : ?>
