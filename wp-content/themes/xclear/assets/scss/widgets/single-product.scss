@@ -151,7 +151,7 @@
 
     &__slider--two-item {
         .product-detail__slide {
-            flex: 0 0 calc((100% - 32px) / 2);
+            flex: 0 0 100%;
         }
 
         .product-detail__slider-arrow {
