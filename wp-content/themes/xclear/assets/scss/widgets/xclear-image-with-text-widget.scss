@@ -121,7 +121,7 @@
         }
 
         &__image {
-            border-radius: 12px;
+            border-radius: 8px;
             overflow: hidden;
             width: 100%;
             order: -1;
@@ -131,7 +131,7 @@
             }
 
             > img {
-                border-radius: 12px;
+                border-radius: 8px;
                 min-height: 360px;
                 width: 100%;
                 object-fit: cover;
@@ -320,11 +320,11 @@
         }
 
         &__image {
-            border-radius: 16px;
+            border-radius: 8px;
             width: 50%;
 
             > img {
-                border-radius: 16px;
+                border-radius: 8px;
             }
 
             &.img-left {
