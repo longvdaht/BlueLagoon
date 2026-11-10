@@ -19,6 +19,7 @@ class Registry {
 	public function hooks() {
 
 		add_filter( 'wp_mail_smtp_wpcli_options_registry_get_args', [ $this, 'register' ] );
+		add_filter( 'wp_mail_smtp_wpcli_options_registry_supported_mailers', [ $this, 'add_supported_mailers' ] );
 	}
 
 	/**
@@ -34,12 +35,66 @@ class Registry {
 
 		return array_merge(
 			$args,
+			$this->amazonses_args(),
 			$this->logs_args(),
 			$this->optimized_sending_args(),
 			$this->rate_limit_args(),
 			$this->controls_args(),
 			$this->alerts_args()
 		);
+	}
+
+	/**
+	 * Add the Pro mailers selectable via `mail.mailer`.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @param array $mailers Mailer slugs.
+	 *
+	 * @return array
+	 */
+	public function add_supported_mailers( $mailers ) {
+
+		$mailers[] = 'amazonses';
+
+		return $mailers;
+	}
+
+	/**
+	 * Amazon SES mailer args (`amazonses.*`).
+	 *
+	 * @since 4.10.1
+	 *
+	 * @return array
+	 */
+	private function amazonses_args() {
+
+		$req = [ 'mail.mailer' => 'amazonses' ];
+
+		return [
+			[
+				'flag'         => 'amazonses.access_key_id',
+				'storage_path' => 'amazonses.client_id',
+				'type'         => 'string',
+				'required_if'  => $req,
+				'sensitive'    => true,
+				'description'  => __( 'AWS access key ID.', 'wp-mail-smtp-pro' ),
+			],
+			[
+				'flag'         => 'amazonses.secret_access_key',
+				'storage_path' => 'amazonses.client_secret',
+				'type'         => 'string',
+				'required_if'  => $req,
+				'sensitive'    => true,
+				'description'  => __( 'AWS secret access key.', 'wp-mail-smtp-pro' ),
+			],
+			[
+				'flag'        => 'amazonses.region',
+				'type'        => 'string',
+				'required_if' => $req,
+				'description' => __( 'AWS region (e.g. us-east-1).', 'wp-mail-smtp-pro' ),
+			],
+		];
 	}
 
 	/**

@@ -6,6 +6,7 @@
  */
 
 use WPMailSMTP\Pro\License\BundledLicense;
+use WPMailSMTP\WP;
 
 /**
  * Pro plugin activation hook.
@@ -89,3 +90,12 @@ add_filter(
 		);
 	}
 );
+
+/**
+ * Read and save the plugin settings in the main site's record when network-wide settings are enabled.
+ *
+ * Added here because the first options read can happen as soon as `plugins_loaded` fires.
+ *
+ * @since 4.10.1
+ */
+add_filter( 'wp_mail_smtp_options_use_global_plugin_options', [ WP::class, 'use_global_plugin_settings' ] );

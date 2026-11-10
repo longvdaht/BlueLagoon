@@ -265,7 +265,7 @@ class Options extends AbstractOptions {
 							<?php esc_html_e( 'WhatsApp Message Template Status', 'wp-mail-smtp-pro' ); ?>
 
 							<span class="wp-mail-smtp-tooltip wp-mail-smtp-tooltip-with-icon">
-								<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt="info"/>
+								<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt=""/>
 								<span class="wp-mail-smtp-tooltip-text wp-mail-smtp-tooltip-small-text">
 									<?php esc_html_e( 'To send WhatsApp alerts, a message template must be created. We generate it automatically for you, so you don\'t need to do anything, but it must be approved by the WhatsApp team before it can be used. This review process can take up to 24–48 hours, though it\'s usually completed sooner.', 'wp-mail-smtp-pro' ); ?>
 								</span>
@@ -386,7 +386,7 @@ class Options extends AbstractOptions {
 		echo '<a href="#" class="wp-mail-smtp-whatsapp-recheck-status" data-connection-id="' .
 				 esc_attr( hash( 'sha256', wp_json_encode( $connection ) ) ) . '">' .
 				 '<span>' . esc_html__( 'Recheck Status', 'wp-mail-smtp-pro' ) . '</span>' .
-				 '<img src="' . esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/arrow-rotate-right-purple.svg' ) . '" alt="arrow-rotate-right-purple" />' .
+				 '<img src="' . esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/arrow-rotate-right-purple.svg' ) . '" alt="" />' .
 				 '</a>';
 	}
 

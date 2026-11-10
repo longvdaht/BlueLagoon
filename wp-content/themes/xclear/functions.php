@@ -68,6 +68,7 @@ require_once get_template_directory() . "/inc/projects.php";
 require_once get_template_directory() . "/inc/article-ajax.php"; // NOSONAR
 require_once get_template_directory() . "/inc/product-listing.php";
 require_once get_template_directory() . "/inc/products.php"; // NOSONAR
+require_once get_template_directory() . "/inc/post-faq-schema.php"; // NOSONAR
 
 add_theme_support('post-thumbnails');
 

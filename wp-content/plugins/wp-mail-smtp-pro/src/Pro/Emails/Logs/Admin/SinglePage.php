@@ -261,7 +261,7 @@ class SinglePage extends PageAbstract {
 					<span>
 						<?php esc_html_e( 'Technical Details', 'wp-mail-smtp-pro' ); ?>
 						<?php if ( $email->has_error() ) : ?>
-							<img class="error-icon" src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/exclamation-circle-solid-red.svg' ); ?>" alt="<?php esc_attr_e( 'Error icon', 'wp-mail-smtp' ); ?>">
+							<img class="error-icon" src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/exclamation-circle-solid-red.svg' ); ?>" alt="<?php esc_attr_e( 'Error icon', 'wp-mail-smtp-pro' ); ?>">
 						<?php endif; ?>
 					</span>
 				</h2>

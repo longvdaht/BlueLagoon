@@ -22,23 +22,13 @@ class Options extends OptionsAbstract {
 	const SLUG = 'zoho';
 
 	/**
-	 * The list of Zoho domains.
-	 * The region in which the user's Zoho Account Data resides.
-	 * (One of the valid domains hosted with Zoho)
+	 * Zoho region domains.
 	 *
-	 * @since 2.3.0
+	 * @since 4.10.3
 	 *
-	 * @var array
+	 * @var string[]
 	 */
-	private $zoho_domains = [
-		'com'    => 'United States (US)',
-		'eu'     => 'Europe (EU)',
-		'in'     => 'India (IN)',
-		'com.cn' => 'China (CN)',
-		'com.au' => 'Australia (AU)',
-		'jp'     => 'Japan (JP)',
-		'ca'     => 'Canada (CA)',
-	];
+	private const DOMAINS = [ 'com', 'eu', 'in', 'com.cn', 'com.au', 'jp', 'ca' ];
 
 	/**
 	 * Outlook Options constructor.
@@ -111,7 +101,7 @@ class Options extends OptionsAbstract {
 					<?php echo $this->connection_options->is_const_defined( $this->get_slug(), 'domain' ) ? 'disabled' : ''; ?>
 					name="wp-mail-smtp[<?php echo esc_attr( $this->get_slug() ); ?>][domain]"
 					id="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-domain">
-					<?php foreach ( $this->zoho_domains as $key => $label ) : ?>
+					<?php foreach ( $this->get_zoho_domains_list() as $key => $label ) : ?>
 						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $current_domain, $key ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
@@ -297,6 +287,40 @@ class Options extends OptionsAbstract {
 	}
 
 	/**
+	 * Get a known Zoho region domain, falling back to 'com' for anything else.
+	 *
+	 * @since 4.10.3
+	 *
+	 * @param mixed $domain The domain to check.
+	 *
+	 * @return string
+	 */
+	public static function normalize_domain( $domain ) {
+
+		return in_array( $domain, self::DOMAINS, true ) ? $domain : 'com';
+	}
+
+	/**
+	 * Get the list of Zoho domains (the regions in which a Zoho account data can reside).
+	 *
+	 * @since 4.10.2
+	 *
+	 * @return array Domain suffix => translated region label.
+	 */
+	private function get_zoho_domains_list() {
+
+		return [
+			'com'    => esc_html__( 'United States (US)', 'wp-mail-smtp-pro' ),
+			'eu'     => esc_html__( 'Europe (EU)', 'wp-mail-smtp-pro' ),
+			'in'     => esc_html__( 'India (IN)', 'wp-mail-smtp-pro' ),
+			'com.cn' => esc_html__( 'China (CN)', 'wp-mail-smtp-pro' ),
+			'com.au' => esc_html__( 'Australia (AU)', 'wp-mail-smtp-pro' ),
+			'jp'     => esc_html__( 'Japan (JP)', 'wp-mail-smtp-pro' ),
+			'ca'     => esc_html__( 'Canada (CA)', 'wp-mail-smtp-pro' ),
+		];
+	}
+
+	/**
 	 * Get zoho domains in label/value pairs.
 	 *
 	 * @since 2.6.0
@@ -307,7 +331,7 @@ class Options extends OptionsAbstract {
 
 		$data = [];
 
-		foreach ( $this->zoho_domains as $value => $label ) {
+		foreach ( $this->get_zoho_domains_list() as $value => $label ) {
 			$data[] = [
 				'label' => $label,
 				'value' => $value,

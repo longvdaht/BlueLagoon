@@ -4,7 +4,7 @@ namespace WPMailSMTP\Pro\Providers\AmazonSES;
 
 use WP_Error;
 use WPMailSMTP\ConnectionInterface;
-use WPMailSMTP\Geo;
+use WPMailSMTP\Pro\Geo;
 use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\Providers\OptionsAbstract;
 
@@ -363,7 +363,7 @@ class Options extends OptionsAbstract {
 	 */
 	private function get_closest_region() {
 
-		$site = Geo::get_location_by_ip( Geo::get_ip_by_domain( Geo::get_site_domain() ) );
+		$site = Geo::get_location_by_ip( Geo::get_ip_by_domain() );
 
 		if ( empty( $site ) ) {
 			return '';
