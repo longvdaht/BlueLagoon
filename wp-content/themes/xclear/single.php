@@ -16,7 +16,8 @@ get_header();
             </div>
 
             <div class="post-content">
-                <?php if (has_post_thumbnail()) : ?>
+                <?php // has_post_thumbnail() is forced true for the listing placeholders; check for a real image here. ?>
+                <?php if (get_post_thumbnail_id()) : ?>
                     <div class="post-thumbnail">
                         <?php the_post_thumbnail('large'); ?>
                     </div>
