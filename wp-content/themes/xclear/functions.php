@@ -73,6 +73,26 @@ require_once get_template_directory() . "/inc/post-faq-schema.php"; // NOSONAR
 add_theme_support('post-thumbnails');
 
 /**
+ * The post permalink is /knowledge-center/%postname%/. Keep that prefix for blog posts only:
+ * custom post types (product, project) and all taxonomies keep their own URLs.
+ */
+function xclearNoFrontPrefix(array $args): array
+{
+    if (isset($args['rewrite']) && $args['rewrite'] === false) {
+        return $args;
+    }
+    $args['rewrite'] = is_array($args['rewrite'] ?? null) ? $args['rewrite'] : [];
+    $args['rewrite']['with_front'] = false;
+
+    return $args;
+}
+
+add_filter('register_post_type_args', function (array $args, string $postType): array {
+    return empty($args['_builtin']) ? xclearNoFrontPrefix($args) : $args;
+}, 10, 2);
+add_filter('register_taxonomy_args', 'xclearNoFrontPrefix');
+
+/**
  * Elementor Theme Builder templates (header/footer/etc.) use the
  * "elementor_library" post type, which is not public — Polylang only
  * auto-detects public CPTs for translation management, so it never offers
