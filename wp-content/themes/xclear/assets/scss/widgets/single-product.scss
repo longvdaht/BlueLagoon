@@ -149,9 +149,14 @@
         }
     }
 
+    // Gallery shortcode: 1 slide on mobile, 2 from $media-md (must match getConfig() in xclear-product-detail.js)
     &__slider--two-item {
         .product-detail__slide {
             flex: 0 0 100%;
+
+            @media (min-width: $media-md) {
+                flex: 0 0 calc((100% - 32px) / 2);
+            }
         }
 
         .product-detail__slider-arrow {
