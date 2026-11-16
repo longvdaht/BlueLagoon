@@ -173,3 +173,9 @@ msgstr "Zurück zur Startseite"
 
 msgid "Browse products"
 msgstr "Produkte durchsuchen"
+
+msgid "Contact us"
+msgstr "Kontakt aufnehmen"
+
+msgid "Discover the Xpert-Series"
+msgstr "Entdecken Sie die Xpert-Series"

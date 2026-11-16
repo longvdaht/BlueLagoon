@@ -41,6 +41,8 @@ $terms = get_the_terms(get_the_ID(), 'project_category');
             <?php the_content(); ?>
         </div>
 
+        <?php xclear_render_project_buttons(get_the_ID()); ?>
+
         <?php
             $prev_post = get_previous_post();
             $next_post = get_next_post();

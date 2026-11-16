@@ -64,6 +64,7 @@ add_action("wp_enqueue_scripts", "xclearEnqueueScripts");
 require_once get_template_directory() . "/inc/elementor-assets.php"; // NOSONAR
 require_once get_template_directory() . "/inc/elementor-widgets.php"; // NOSONAR
 require_once get_template_directory() . "/inc/elementor-conditions.php"; // NOSONAR
+require_once get_template_directory() . "/inc/project-buttons.php"; // NOSONAR
 require_once get_template_directory() . "/inc/projects.php";
 require_once get_template_directory() . "/inc/article-ajax.php"; // NOSONAR
 require_once get_template_directory() . "/inc/product-listing.php";

@@ -119,6 +119,13 @@
         }
     }
 
+    .project-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 16px;
+        margin: 32px 0 0;
+    }
+
     .project-navigation {
         display: flex;
         gap: 16px;

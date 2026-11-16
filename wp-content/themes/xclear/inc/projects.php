@@ -161,6 +161,7 @@ function xclear_project_details_callback( $post ) {
                 <p class="description"><?php echo esc_html__( 'Upload or select an additional showcase image for this project.', 'xclear' ); ?></p>
             </td>
         </tr>
+        <?php xclear_project_buttons_field( $post ); ?>
     </table>
     <?php
 }
@@ -205,6 +206,7 @@ function xclear_save_project_details( $post_id ) {
     if ( isset( $_POST['project_image'] ) ) {
         update_post_meta( $post_id, '_project_image', esc_url_raw( $_POST['project_image'] ) );
     }
+    xclear_save_project_buttons( $post_id );
 }
 add_action( 'save_post', 'xclear_save_project_details' );
 
