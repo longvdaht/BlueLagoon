@@ -265,3 +265,7 @@ function xclear_custom_post_gallery($output, $attr) {
     <?php
     return ob_get_clean();
 }
+
+add_filter( 'http_request_timeout', function( $timeout ) {
+    return 30;
+});
