@@ -106,6 +106,21 @@ class XclearDeepLAdmin
 
         // ── xclear-list-category-widget ───────────────────────────────────
         'custom_description',  // repeater: per-category description override
+        'header_description',  // header description
+        'card_button_text',    // card button label
+
+        // ── xclear-hero-widget ────────────────────────────────────────────
+        'hero_title',               // repeater: slide title
+        'hero_desc',                // repeater: slide description
+        'btn_primary_text',         // repeater: primary button label
+        'btn_secondary_text',       // repeater: secondary button label
+        'static_hero_title',        // static mode title
+        'static_hero_desc',         // static mode description
+        'static_btn_primary_text',  // static mode primary button
+        'static_btn_secondary_text', // static mode secondary button
+
+        // ── xclear-applications-widget ────────────────────────────────────
+        'title_highlight',     // highlighted part of heading
     ];
 
     private array $langMap = [
@@ -158,7 +173,7 @@ class XclearDeepLAdmin
         $posts = [];
         if ($polylangOk) {
             $posts = get_posts([
-                'post_type'   => ['page', 'post', 'product'],
+                'post_type'   => ['page', 'post', 'product', 'project'],
                 'post_status' => 'publish',
                 'numberposts' => -1,
                 'lang'        => 'en',
@@ -356,7 +371,8 @@ class XclearDeepLAdmin
                                                 $hasContent = (bool) get_post_meta($tPostId, 'product_short_description', true)
                                                            || (bool) get_post_meta($tPostId, 'product_advantages', true);
                                             } else {
-                                                $hasContent = (bool) get_post_meta($tPostId, '_elementor_data', true);
+                                                $hasContent = (bool) get_post_meta($tPostId, '_elementor_data', true)
+                                                           || trim((string) get_post_field('post_content', $tPostId)) !== '';
                                             }
                                         }
                                     ?>
@@ -1175,6 +1191,22 @@ class XclearDeepLAdmin
                 }
             }
 
+            // Classic/Gutenberg content (posts & projects aren't built with
+            // Elementor — their body lives in post_content)
+            if ($sourceData === null && trim((string) $post->post_content) !== '') {
+                $res = $this->translateTexts([$post->post_content], $langCode, true, $apiKey, $engine);
+                if ($res !== null && isset($res[0])) {
+                    if (! $dryRun) {
+                        wp_update_post(['ID' => $tPostId, 'post_content' => wp_slash($res[0])]);
+                        $log[] = '    ✓ post_content saved.';
+                    } else {
+                        $log[] = '    [DRY RUN] Would save translated post_content.';
+                    }
+                } else {
+                    $log[] = '    ✘ post_content failed: ' . ($this->lastApiError ?: 'unknown error');
+                }
+            }
+
             // ACF fields (product CPT only)
             if ($post->post_type === 'product') {
                 $acfLog = $this->translateProductAcfFields($post, $tPostId, $langCode, $apiKey, $dryRun, $engine);
@@ -1269,6 +1301,7 @@ class XclearDeepLAdmin
         $fieldDefs = [
             'product_short_description' => false,
             'product_advantages'        => true,
+            'product_advantages_2'      => true,
             'product_specs_html'        => true,
             'product_spare_parts_html'  => true,
             'product_data_table_html'   => true,
