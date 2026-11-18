@@ -1207,6 +1207,13 @@ class XclearDeepLAdmin
                 }
             }
 
+            // Posts & projects: carry over date, author, featured image,
+            // categories and translate FAQ / SEO meta (runs on existing
+            // translations too, so it repairs posts translated earlier).
+            if (in_array($post->post_type, ['post', 'project'], true)) {
+                $log = array_merge($log, $this->syncPostBaseData($post, $tPostId, $langCode, $apiKey, $dryRun, $engine));
+            }
+
             // ACF fields (product CPT only)
             if ($post->post_type === 'product') {
                 $acfLog = $this->translateProductAcfFields($post, $tPostId, $langCode, $apiKey, $dryRun, $engine);
@@ -1224,6 +1231,80 @@ class XclearDeepLAdmin
                         $log[] = "    [DRY RUN] Title would be → \"{$result[0]}\"";
                     }
                 }
+            }
+        }
+
+        return $log;
+    }
+
+    /**
+     * Keep a translated post/project consistent with its source: publish
+     * date (drives prev/next navigation + displayed date), author, featured
+     * image, categories, and translatable meta (_bl_faq, Yoast title/desc).
+     */
+    private function syncPostBaseData(\WP_Post $source, int $targetId, string $langCode, string $apiKey, bool $dryRun, string $engine): array
+    {
+        $log = [];
+
+        if ($dryRun) {
+            return ['    [DRY RUN] Would sync date, author, featured image, categories, FAQ and SEO meta.'];
+        }
+
+        wp_update_post([
+            'ID'            => $targetId,
+            'post_date'     => $source->post_date,
+            'post_date_gmt' => $source->post_date_gmt,
+            'post_author'   => $source->post_author,
+            'edit_date'     => true,
+        ]);
+
+        $thumbId = get_post_meta($source->ID, '_thumbnail_id', true);
+        if ($thumbId) {
+            update_post_meta($targetId, '_thumbnail_id', $thumbId);
+        }
+
+        $this->copyTranslatedTerms($source->ID, $targetId, $langCode, 'category');
+        $this->copyTranslatedTerms($source->ID, $targetId, $langCode, 'project_category');
+
+        $pageTemplate = get_post_meta($source->ID, '_wp_page_template', true);
+        if ($pageTemplate) {
+            update_post_meta($targetId, '_wp_page_template', $pageTemplate);
+        }
+        $log[] = '    ✓ Synced date, author, featured image, categories.';
+
+        // _bl_faq: JSON list of {q, a}
+        $faq = json_decode((string) get_post_meta($source->ID, '_bl_faq', true), true);
+        if (is_array($faq) && ! empty($faq)) {
+            $texts = [];
+            foreach ($faq as $item) {
+                $texts[] = (string) ($item['q'] ?? '');
+                $texts[] = (string) ($item['a'] ?? '');
+            }
+            $res = $this->translateTexts($texts, $langCode, false, $apiKey, $engine);
+            if ($res !== null) {
+                foreach ($faq as $i => $item) {
+                    $faq[$i]['q'] = $res[$i * 2];
+                    $faq[$i]['a'] = $res[$i * 2 + 1];
+                }
+                update_post_meta($targetId, '_bl_faq', wp_slash(wp_json_encode($faq, JSON_UNESCAPED_UNICODE)));
+                $log[] = '    ✓ FAQ (_bl_faq) translated.';
+            } else {
+                $log[] = '    ✘ FAQ failed: ' . ($this->lastApiError ?: 'unknown error');
+            }
+        }
+
+        // Yoast SEO title + meta description
+        foreach (['_yoast_wpseo_title', '_yoast_wpseo_metadesc'] as $metaKey) {
+            $val = (string) get_post_meta($source->ID, $metaKey, true);
+            if (trim($val) === '') {
+                continue;
+            }
+            $res = $this->translateTexts([$val], $langCode, false, $apiKey, $engine);
+            if ($res !== null && isset($res[0])) {
+                update_post_meta($targetId, $metaKey, $res[0]);
+                $log[] = "    ✓ {$metaKey} translated.";
+            } else {
+                $log[] = "    ✘ {$metaKey} failed: " . ($this->lastApiError ?: 'unknown error');
             }
         }
 
