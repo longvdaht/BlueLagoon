@@ -41,11 +41,19 @@ function xclear_product_fields_info() {
         ],
         [
             'key'          => 'field_product_short_description',
-            'label'        => 'Short Description',
+            'label'        => 'Description',
             'name'         => 'product_short_description',
             'type'         => 'textarea',
             'rows'         => 3,
-            'instructions' => 'Brief description shown below the product title.',
+            'instructions' => 'Description shown below the product title on the product page.',
+        ],
+        [
+            'key'          => 'field_product_card_description',
+            'label'        => 'Short Description',
+            'name'         => 'product_card_description',
+            'type'         => 'textarea',
+            'rows'         => 2,
+            'instructions' => 'Shown on the product cards in the product listing. Leave empty to use the Description.',
         ],
         [
             'key'          => 'field_product_advantages',
@@ -460,3 +468,12 @@ add_filter('acf/fields/relationship/query', function ($args, $field, $postId) {
 
     return $args;
 }, 10, 3);
+
+/**
+ * Product content comes from the custom fields above; the classic editor and the excerpt are not used.
+ * The product post type is registered by Secure Custom Fields, so remove the supports after it.
+ */
+add_action('init', function (): void {
+    remove_post_type_support('product', 'editor');
+    remove_post_type_support('product', 'excerpt');
+}, 100);

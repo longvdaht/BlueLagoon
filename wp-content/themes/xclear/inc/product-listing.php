@@ -107,7 +107,8 @@ function xclear_render_products_grid(WP_Query $query, bool $link_products = true
 function xclear_render_product_card(int $post_id, bool $link_products = true): void
 {
     $title             = get_the_title($post_id);
-    $short_description = get_field('product_short_description', $post_id);
+    // Card text: the Short Description, or the Description when it is empty.
+    $short_description = get_field('product_card_description', $post_id) ?: get_field('product_short_description', $post_id);
     $thumbnail         = get_the_post_thumbnail_url($post_id, 'large');
     $permalink         = get_permalink($post_id);
     ?>
