@@ -1532,6 +1532,9 @@ class XclearDeepLAdmin
                 // btn{n}_link_type + btn{n}_link_page + btn{n}_link_custom as
                 // sibling top-level settings keys (not nested in a repeater).
                 $count += $this->rewriteFlatNavButtonLinks($element['settings'], $langCode);
+
+                // <a href="..."> inside WYSIWYG/HTML strings (FAQ answers, legal text…)
+                $count += $this->rewriteHtmlHrefs($element['settings'], $langCode);
             }
 
             if (! empty($element['elements']) && is_array($element['elements'])) {
@@ -1581,6 +1584,36 @@ class XclearDeepLAdmin
         return 0;
     }
 
+    /**
+     * Rewrite internal href="" targets inside any string setting (recursively,
+     * so repeater items are covered too). Returns the number of links changed.
+     */
+    private function rewriteHtmlHrefs(array &$node, string $langCode): int
+    {
+        $count = 0;
+
+        foreach ($node as &$val) {
+            if (is_array($val)) {
+                $count += $this->rewriteHtmlHrefs($val, $langCode);
+            } elseif (is_string($val) && stripos($val, 'href=') !== false) {
+                $val = preg_replace_callback(
+                    '/(href=)(["\'])([^"\']+)\2/i',
+                    function (array $m) use ($langCode, &$count): string {
+                        $new = $this->translateInternalUrl(html_entity_decode($m[3]), $langCode);
+                        if ($new === null || $new === html_entity_decode($m[3])) {
+                            return $m[0];
+                        }
+                        $count++;
+                        return $m[1] . $m[2] . esc_url($new) . $m[2];
+                    },
+                    $val
+                );
+            }
+        }
+
+        return $count;
+    }
+
     private function rewriteFlatNavButtonLinks(array &$settings, string $langCode): int
     {
         $count = 0;
@@ -1610,7 +1643,42 @@ class XclearDeepLAdmin
         return $count;
     }
 
+    /**
+     * Public wrapper: keeps ?query and #fragment (anchors like "/page/#form"
+     * must survive), maps the site root to the translated home, then defers
+     * to translateInternalUrlBase() for pages/terms/archives.
+     */
     private function translateInternalUrl(string $url, string $langCode): ?string
+    {
+        $suffix = '';
+        $base   = $url;
+        if (preg_match('/^([^?#]*)([?#].*)$/s', $url, $m)) {
+            $base   = $m[1];
+            $suffix = $m[2];
+            if ($suffix === '#') {
+                $suffix = '';
+            }
+        }
+
+        if ($base === '') {
+            return null; // pure anchor / query — nothing to translate
+        }
+
+        $baseHost = wp_parse_url($base, PHP_URL_HOST);
+        $basePath = trim((string) wp_parse_url($base, PHP_URL_PATH), '/');
+        if ($basePath === '' && function_exists('pll_home_url') && function_exists('pll_default_language') && $langCode !== pll_default_language()) {
+            $knownHosts = array_filter([wp_parse_url(home_url(), PHP_URL_HOST), wp_parse_url(site_url(), PHP_URL_HOST)]);
+            if (! $baseHost || in_array($baseHost, $knownHosts, true) || (isset($_SERVER['HTTP_HOST']) && $baseHost === $_SERVER['HTTP_HOST'])) {
+                $home = pll_home_url($langCode);
+                return $home ? $home . $suffix : null;
+            }
+        }
+
+        $new = $this->translateInternalUrlBase($base, $langCode);
+        return $new === null ? null : $new . $suffix;
+    }
+
+    private function translateInternalUrlBase(string $url, string $langCode): ?string
     {
         if (! function_exists('pll_get_post')) {
             return null;
@@ -1679,19 +1747,28 @@ class XclearDeepLAdmin
             return 0;
         }
 
-        $args = [
-            'name'        => $slug,
-            'post_type'   => 'any',
-            'post_status' => 'publish',
-            'numberposts' => 1,
-        ];
-        if (function_exists('pll_default_language')) {
-            $args['lang'] = pll_default_language();
+        // Slugs are shared across languages, so fetch every match and pick
+        // the default-language one explicitly — relying on a 'lang' query arg
+        // alone is not reliable (it can silently return another language's
+        // post, which made links on that language's own pages look "already
+        // correct" and skip them).
+        $posts = get_posts([
+            'name'             => $slug,
+            'post_type'        => 'any',
+            'post_status'      => 'publish',
+            'numberposts'      => -1,
+            'lang'             => '',
+            'suppress_filters' => true,
+        ]);
+
+        $default = function_exists('pll_default_language') ? pll_default_language() : '';
+        foreach ($posts as $candidate) {
+            if (! $default || (function_exists('pll_get_post_language') && pll_get_post_language($candidate->ID) === $default)) {
+                return (int) $candidate->ID;
+            }
         }
 
-        $posts = get_posts($args);
-
-        return $posts ? (int) $posts[0]->ID : 0;
+        return 0;
     }
 
     private function translatePostTypeArchiveUrl(string $path, string $langCode): ?string
