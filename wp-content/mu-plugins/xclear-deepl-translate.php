@@ -1515,6 +1515,16 @@ class XclearDeepLAdmin
                                 $count += $this->rewriteNavLinkFields($rItem, $langCode);
                             }
 
+                            // xclear-list-category-widget: item_type=product + product_id (post ID).
+                            if (! empty($rItem['product_id']) && function_exists('pll_get_post')) {
+                                $srcId = (int) $rItem['product_id'];
+                                $tId   = (int) pll_get_post($srcId, $langCode);
+                                if ($tId && $tId !== $srcId) {
+                                    $rItem['product_id'] = (string) $tId;
+                                    $count++;
+                                }
+                            }
+
                             foreach ($rItem as &$rVal) {
                                 if (is_array($rVal) && array_key_exists('url', $rVal) && is_string($rVal['url']) && $rVal['url'] !== '') {
                                     $newUrl = $this->translateInternalUrl($rVal['url'], $langCode);
