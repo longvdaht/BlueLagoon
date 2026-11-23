@@ -29,6 +29,16 @@ class XclearDeepLAdmin
         'inner_text', 'html', 'tab_title', 'tab_content',
         'accordion_title', 'accordion_content',
 
+        // ── Elementor Form widget (field_options is "label|value" lines and
+        //    is deliberately NOT listed: DeepL would mangle the values) ─────
+        'field_label', 'form_name', 'email_subject', 'email_subject_2',
+        'success_message', 'error_message', 'server_message',
+        'invalid_message', 'required_field_message',
+
+        // ── xclear nav / search widgets ───────────────────────────────────
+        'btn1_label', 'btn2_label', 'nothing_found_message_text',
+        'nothing_found_message', 'search_input_placeholder_text', 'load_more_no_posts_custom_message',
+
         // ── Elementor Pro "Nav Menu" widget ────────────────────────────────
         'item_title',      // repeater: menu item label
 
@@ -1133,7 +1143,14 @@ class XclearDeepLAdmin
                 }
 
                 if ($targetData !== null) {
-                    $linkCount = $this->rewriteInternalLinks($targetData, $langCode);
+                    // A link added to the source AFTER the translation was made
+                    // never exists on the translation, so there is nothing to
+                    // rewrite — copy the missing link fields over first.
+                    $backfilled = $sourceData !== null ? $this->backfillMissingLinks($sourceData, $targetData) : 0;
+                    $linkCount  = $this->rewriteInternalLinks($targetData, $langCode) + $backfilled;
+                    if ($backfilled > 0) {
+                        $log[] = "    + Copied {$backfilled} link field(s) missing on the translation from the source.";
+                    }
                     if ($linkCount > 0) {
                         if (! $dryRun) {
                             update_post_meta($tPostId, '_elementor_data', wp_slash(json_encode($targetData, JSON_UNESCAPED_UNICODE)));
@@ -1305,6 +1322,30 @@ class XclearDeepLAdmin
                 $log[] = "    ✓ {$metaKey} translated.";
             } else {
                 $log[] = "    ✘ {$metaKey} failed: " . ($this->lastApiError ?: 'unknown error');
+            }
+        }
+
+        // Project CPT detail meta (theme inc/projects.php). Only fills fields that
+        // are still empty on the translation, so manual edits are never overwritten.
+        if ($source->post_type === 'project') {
+            foreach (['_project_year', '_project_client', '_project_image'] as $metaKey) {
+                $val = get_post_meta($source->ID, $metaKey, true);
+                if ($val !== '' && $val !== false && trim((string) get_post_meta($targetId, $metaKey, true)) === '') {
+                    update_post_meta($targetId, $metaKey, $val);
+                }
+            }
+            foreach (['_project_short_description', '_project_application'] as $metaKey) {
+                $val = (string) get_post_meta($source->ID, $metaKey, true);
+                if (trim($val) === '' || trim((string) get_post_meta($targetId, $metaKey, true)) !== '') {
+                    continue;
+                }
+                $res = $this->translateTexts([$val], $langCode, false, $apiKey, $engine);
+                if ($res !== null && isset($res[0])) {
+                    update_post_meta($targetId, $metaKey, $res[0]);
+                    $log[] = "    ✓ {$metaKey} translated.";
+                } else {
+                    $log[] = "    ✘ {$metaKey} failed: " . ($this->lastApiError ?: 'unknown error');
+                }
             }
         }
 
@@ -1482,6 +1523,77 @@ class XclearDeepLAdmin
         }
 
         return $log;
+    }
+
+    /**
+     * Copies link-type settings ("…url"/"…link" arrays with a non-empty `url`)
+     * that exist on the source element but are absent/empty on the matching
+     * translated element (matched by Elementor element id, repeater items by
+     * their `_id`). Returns the number of fields copied. The copied URLs still
+     * point at the source language; rewriteInternalLinks() converts them next.
+     */
+    private function backfillMissingLinks(array $source, array &$target): int
+    {
+        $index = [];
+        $collect = function (array $els) use (&$collect, &$index) {
+            foreach ($els as $el) {
+                if (! empty($el['id'])) {
+                    $index[$el['id']] = $el['settings'] ?? [];
+                }
+                if (! empty($el['elements']) && is_array($el['elements'])) {
+                    $collect($el['elements']);
+                }
+            }
+        };
+        $collect($source);
+
+        $isLink = static fn($k, $v) => is_array($v) && isset($v['url']) && is_string($v['url']) && $v['url'] !== ''
+            && preg_match('/url|link/i', (string) $k);
+        $missing = static fn($t, $k) => ! isset($t[$k]) || ! is_array($t[$k]) || empty($t[$k]['url']);
+
+        $count = 0;
+        $walk = function (array &$els) use (&$walk, &$index, &$count, $isLink, $missing) {
+            foreach ($els as &$el) {
+                $src = (! empty($el['id']) && isset($index[$el['id']])) ? $index[$el['id']] : null;
+                if ($src !== null) {
+                    if (! isset($el['settings']) || ! is_array($el['settings'])) {
+                        $el['settings'] = [];
+                    }
+                    foreach ($src as $k => $v) {
+                        if ($isLink($k, $v) && $missing($el['settings'], $k)) {
+                            $el['settings'][$k] = $v;
+                            $count++;
+                        } elseif (is_array($v) && isset($v[0]) && is_array($v[0]) && isset($el['settings'][$k]) && is_array($el['settings'][$k])) {
+                            // Repeater: match items by _id
+                            $srcItems = [];
+                            foreach ($v as $it) {
+                                if (is_array($it) && ! empty($it['_id'])) {
+                                    $srcItems[$it['_id']] = $it;
+                                }
+                            }
+                            foreach ($el['settings'][$k] as &$tIt) {
+                                if (! is_array($tIt) || empty($tIt['_id']) || ! isset($srcItems[$tIt['_id']])) {
+                                    continue;
+                                }
+                                foreach ($srcItems[$tIt['_id']] as $ik => $iv) {
+                                    if ($isLink($ik, $iv) && $missing($tIt, $ik)) {
+                                        $tIt[$ik] = $iv;
+                                        $count++;
+                                    }
+                                }
+                            }
+                            unset($tIt);
+                        }
+                    }
+                }
+                if (! empty($el['elements']) && is_array($el['elements'])) {
+                    $walk($el['elements']);
+                }
+            }
+        };
+        $walk($target);
+
+        return $count;
     }
 
     /**
