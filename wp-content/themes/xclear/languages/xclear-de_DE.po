@@ -179,3 +179,51 @@ msgstr "Kontakt aufnehmen"
 
 msgid "Discover the Xpert-Series"
 msgstr "Entdecken Sie die Xpert-Series"
+
+msgid "OUR WORK"
+msgstr "UNSERE ARBEIT"
+
+msgid "Projects"
+msgstr "Projekte"
+
+msgid "PROJECTS"
+msgstr "PROJEKTE"
+
+msgid "Explore our portfolio of projects across different categories."
+msgstr "Entdecken Sie unser Projektportfolio in verschiedenen Kategorien."
+
+msgid "No project categories found."
+msgstr "Keine Projektkategorien gefunden."
+
+msgid "No projects found in this category."
+msgstr "In dieser Kategorie wurden keine Projekte gefunden."
+
+msgid "FEATURED"
+msgstr "EMPFOHLEN"
+
+msgid "Project Details"
+msgstr "Projektdetails"
+
+msgid "All Posts"
+msgstr "Alle Beiträge"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Unnamed Category"
+msgstr "Unbenannte Kategorie"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Project Category"
+msgstr "Projektkategorie"
+
+msgid "Project Categories"
+msgstr "Projektkategorien"
