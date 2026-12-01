@@ -12,7 +12,6 @@ if (! defined('ABSPATH')) {
 class XclearDeepLAdmin
 {
     private const OPTION_API_KEY        = 'xclear_deepl_api_key';
-    private const OPTION_CLAUDE_API_KEY = 'xclear_claude_api_key';
     private const AJAX_ACTION           = 'xclear_deepl_translate_post';
     private const AJAX_ACTION_TERM      = 'xclear_deepl_translate_term';
     private const AJAX_ACTION_SYNC_CATS = 'xclear_deepl_sync_categories';
@@ -171,12 +170,10 @@ class XclearDeepLAdmin
 
         if (isset($_POST['xclear_save_key']) && check_admin_referer('xclear_save_settings')) {
             update_option(self::OPTION_API_KEY, sanitize_text_field($_POST['xclear_api_key'] ?? ''));
-            update_option(self::OPTION_CLAUDE_API_KEY, sanitize_text_field($_POST['xclear_claude_api_key'] ?? ''));
-            echo '<div class="notice notice-success is-dismissible"><p>API keys saved.</p></div>';
+            echo '<div class="notice notice-success is-dismissible"><p>API key saved.</p></div>';
         }
 
         $savedKey       = get_option(self::OPTION_API_KEY, '');
-        $savedClaudeKey = get_option(self::OPTION_CLAUDE_API_KEY, '');
         $polylangOk     = function_exists('pll_get_post_translations');
         $nonce          = wp_create_nonce(self::NONCE_ACTION);
 
@@ -285,24 +282,6 @@ class XclearDeepLAdmin
                                 </p>
                             </td>
                         </tr>
-                        <tr>
-                            <th style="width:130px;padding-left:0">Claude API Key</th>
-                            <td style="padding-left:0">
-                                <div style="display:flex;gap:8px;align-items:center">
-                                    <input type="password" name="xclear_claude_api_key"
-                                           value="<?php echo esc_attr($savedClaudeKey); ?>"
-                                           class="regular-text" style="width:380px"
-                                           placeholder="sk-ant-xxxxxxxxxxxxxxxxxxxxxxxx">
-                                    <button type="submit" name="xclear_save_key" class="button">Save key</button>
-                                    <?php if ($savedClaudeKey): ?>
-                                        <span style="color:#46b450">✓ Key saved</span>
-                                    <?php endif; ?>
-                                </div>
-                                <p class="description" style="margin-top:4px">
-                                    Uses <code>claude-haiku-4-5</code>. Get your key at <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>
-                                </p>
-                            </td>
-                        </tr>
                     </table>
                 </form>
             </div>
@@ -313,17 +292,6 @@ class XclearDeepLAdmin
 
                 <!-- Options bar -->
                 <div style="display:flex;gap:32px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-start">
-                    <div>
-                        <strong style="display:block;margin-bottom:6px">Translation Engine</strong>
-                        <label style="display:block;cursor:pointer;margin-bottom:4px">
-                            <input type="radio" name="engine" id="engine-deepl" value="deepl" checked>
-                            DeepL
-                        </label>
-                        <label style="display:block;cursor:pointer">
-                            <input type="radio" name="engine" id="engine-claude" value="claude">
-                            Claude (Haiku 4.5)
-                        </label>
-                    </div>
                     <div>
                         <strong style="display:block;margin-bottom:6px">Target languages</strong>
                         <?php foreach ($this->langMap as $code => $info): ?>
@@ -428,7 +396,7 @@ class XclearDeepLAdmin
                     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
                         <button class="button btn-select-group" data-group="<?php echo esc_attr($gType); ?>">Select all</button>
                         <button class="button btn-deselect-group" data-group="<?php echo esc_attr($gType); ?>">Deselect all</button>
-                        <button class="button button-primary btn-translate" data-group="<?php echo esc_attr($gType); ?>" <?php echo ($savedKey || $savedClaudeKey) ? '' : 'disabled title="Save an API key first"'; ?>>
+                        <button class="button button-primary btn-translate" data-group="<?php echo esc_attr($gType); ?>" <?php echo $savedKey ? '' : 'disabled title="Save an API key first"'; ?>>
                             ▶ Translate selected <?php echo esc_html(strtolower($gLabel)); ?>
                         </button>
                         <span class="translate-status" data-group="<?php echo esc_attr($gType); ?>" style="color:#666;font-size:13px"></span>
@@ -497,7 +465,7 @@ class XclearDeepLAdmin
                     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
                         <button class="button" id="btn-select-all-terms">Select all</button>
                         <button class="button" id="btn-deselect-all-terms">Deselect all</button>
-                        <button class="button button-primary" id="btn-translate-terms" <?php echo ($savedKey || $savedClaudeKey) ? '' : 'disabled title="Save an API key first"'; ?>>
+                        <button class="button button-primary" id="btn-translate-terms" <?php echo $savedKey ? '' : 'disabled title="Save an API key first"'; ?>>
                             ▶ Translate selected categories
                         </button>
                         <span id="translate-terms-status" style="color:#666;font-size:13px"></span>
@@ -592,7 +560,7 @@ class XclearDeepLAdmin
                 const $allBtns   = $('.btn-translate');
                 const postIds    = groupSel('.post-check', group).filter(':checked').map(function () { return this.value; }).get();
                 const langs      = $('.lang-check:checked').map(function () { return this.value; }).get();
-                const engine     = $('input[name="engine"]:checked').val() || 'deepl';
+                const engine     = 'deepl';
                 const titles     = $('#opt-titles').is(':checked') ? 1 : 0;
                 const autoCreate = $('#opt-autocreate').is(':checked') ? 1 : 0;
                 const linksOnly  = $('#opt-linksonly').is(':checked') ? 1 : 0;
@@ -608,7 +576,7 @@ class XclearDeepLAdmin
 
                 // One AJAX call per (post × language) pair — keeps each request
                 // short enough to avoid gateway timeouts (504) when the engine
-                // (especially Claude) takes a while per language.
+                // takes a while per language.
                 const jobs = [];
                 postIds.forEach(function (postId) {
                     langs.forEach(function (lang) {
@@ -676,7 +644,7 @@ class XclearDeepLAdmin
 
                 const termIds    = $('.term-check:checked').map(function () { return this.value; }).get();
                 const langs      = $('.lang-check:checked').map(function () { return this.value; }).get();
-                const engine     = $('input[name="engine"]:checked').val() || 'deepl';
+                const engine     = 'deepl';
                 const autoCreate = $('#opt-autocreate').is(':checked') ? 1 : 0;
                 const dryRun     = $('#opt-dryrun').is(':checked') ? 1 : 0;
 
@@ -795,14 +763,12 @@ class XclearDeepLAdmin
 
         $postId          = (int) ($_POST['post_id'] ?? 0);
         $rawLangs        = array_filter(array_map('trim', explode(',', sanitize_text_field($_POST['langs'] ?? ''))));
-        $engine          = in_array($_POST['engine'] ?? '', ['deepl', 'claude'], true) ? $_POST['engine'] : 'deepl';
+        $engine          = 'deepl';
         $translateTitles = ! empty($_POST['translate_titles']);
         $autoCreate      = ! empty($_POST['auto_create']);
         $dryRun          = ! empty($_POST['dry_run']);
         $linksOnly       = ! empty($_POST['links_only']);
-        $apiKey          = $engine === 'claude'
-            ? get_option(self::OPTION_CLAUDE_API_KEY, '')
-            : get_option(self::OPTION_API_KEY, '');
+        $apiKey          = get_option(self::OPTION_API_KEY, '');
 
         if (! $postId || ! $apiKey || empty($rawLangs)) {
             wp_send_json_error(['message' => 'Missing parameters (post_id, langs, or API key).']);
@@ -836,12 +802,10 @@ class XclearDeepLAdmin
 
         $termId     = (int) ($_POST['term_id'] ?? 0);
         $rawLangs   = array_filter(array_map('trim', explode(',', sanitize_text_field($_POST['langs'] ?? ''))));
-        $engine     = in_array($_POST['engine'] ?? '', ['deepl', 'claude'], true) ? $_POST['engine'] : 'deepl';
+        $engine     = 'deepl';
         $autoCreate = ! empty($_POST['auto_create']);
         $dryRun     = ! empty($_POST['dry_run']);
-        $apiKey     = $engine === 'claude'
-            ? get_option(self::OPTION_CLAUDE_API_KEY, '')
-            : get_option(self::OPTION_API_KEY, '');
+        $apiKey     = get_option(self::OPTION_API_KEY, '');
 
         if (! $termId || ! $apiKey || empty($rawLangs)) {
             wp_send_json_error(['message' => 'Missing parameters (term_id, langs, or API key).']);
@@ -2162,127 +2126,14 @@ class XclearDeepLAdmin
     }
 
     /**
-     * Dispatch to the configured translation engine. $langCode is the
-     * Polylang language slug (e.g. 'nl') — resolved internally to whatever
-     * format each engine needs (DeepL target code, or a human language name
-     * for the Claude prompt).
+     * Translate via DeepL. $langCode is the Polylang language slug
+     * (e.g. 'nl'), resolved to the DeepL target code. $engine is kept for
+     * signature compatibility (DeepL is the only engine).
      */
     private function translateTexts(array $texts, string $langCode, bool $isHtml, string $apiKey, string $engine): ?array
     {
-        if ($engine === 'claude') {
-            $langName = $this->langMap[$langCode]['name'] ?? $langCode;
-            return $this->callClaude($texts, $langName, $isHtml, $apiKey);
-        }
-
         $deeplCode = $this->langMap[$langCode]['deepl'] ?? strtoupper($langCode);
         return $this->callDeepL($texts, $deeplCode, $isHtml, $apiKey);
-    }
-
-    private function callClaude(array $texts, string $targetLangName, bool $isHtml, string $apiKey): ?array
-    {
-        $results = [];
-
-        foreach (array_chunk($texts, 50) as $chunk) {
-            $chunkResult = $this->callClaudeChunk($chunk, $targetLangName, $isHtml, $apiKey);
-            if ($chunkResult === null) {
-                return null;
-            }
-            $results = array_merge($results, $chunkResult);
-        }
-
-        return $results;
-    }
-
-    private function callClaudeChunk(array $texts, string $targetLangName, bool $isHtml, string $apiKey): ?array
-    {
-        if (empty($texts)) {
-            return [];
-        }
-
-        $numbered = [];
-        foreach ($texts as $i => $t) {
-            $numbered[] = ($i + 1) . ". {$t}";
-        }
-        $joined  = implode("\n\n", $numbered);
-        $count   = count($texts);
-
-        $htmlNote = $isHtml
-            ? 'Each item may contain HTML tags. Preserve all HTML tags, attributes, and structure exactly as-is — translate only the visible text content between tags. Do not translate or alter attribute values, class names, or tag names.'
-            : 'These are plain text strings — do not add any HTML.';
-
-        $prompt = "Translate each of the following {$count} numbered text items from English to {$targetLangName}. "
-            . "{$htmlNote} Keep the same tone and meaning. Return exactly {$count} translations, "
-            . "in the same order as the input, one per item, in the \"translations\" array.\n\n{$joined}";
-
-        $body = [
-            'model'      => 'claude-haiku-4-5',
-            'max_tokens' => 8192,
-            'messages'   => [
-                ['role' => 'user', 'content' => $prompt],
-            ],
-            'output_config' => [
-                'format' => [
-                    'type'   => 'json_schema',
-                    'schema' => [
-                        'type'       => 'object',
-                        'properties' => [
-                            'translations' => [
-                                'type'  => 'array',
-                                'items' => ['type' => 'string'],
-                            ],
-                        ],
-                        'required'             => ['translations'],
-                        'additionalProperties' => false,
-                    ],
-                ],
-            ],
-        ];
-
-        $response = wp_remote_post('https://api.anthropic.com/v1/messages', [
-            'headers' => [
-                'x-api-key'         => $apiKey,
-                'anthropic-version' => '2023-06-01',
-                'content-type'      => 'application/json',
-            ],
-            'body'    => wp_json_encode($body),
-            'timeout' => 90,
-        ]);
-
-        if (is_wp_error($response)) {
-            $this->lastApiError = 'Claude network error: ' . $response->get_error_message();
-            return null;
-        }
-
-        $statusCode = (int) wp_remote_retrieve_response_code($response);
-        $rawBody    = wp_remote_retrieve_body($response);
-        $parsed     = json_decode($rawBody, true);
-
-        if ($statusCode !== 200) {
-            $msg = $parsed['error']['message'] ?? $rawBody;
-            $this->lastApiError = "Claude error (HTTP {$statusCode}): " . mb_substr((string) $msg, 0, 200);
-            return null;
-        }
-
-        $textBlock = '';
-        foreach ($parsed['content'] ?? [] as $block) {
-            if (($block['type'] ?? '') === 'text') {
-                $textBlock .= $block['text'];
-            }
-        }
-
-        $decoded = json_decode($textBlock, true);
-        if (! is_array($decoded) || empty($decoded['translations']) || ! is_array($decoded['translations'])) {
-            $this->lastApiError = 'Claude returned unparseable response.';
-            return null;
-        }
-
-        if (count($decoded['translations']) !== $count) {
-            $this->lastApiError = 'Claude returned a mismatched number of translations ('
-                . count($decoded['translations']) . " vs {$count} expected).";
-            return null;
-        }
-
-        return $decoded['translations'];
     }
 
     private function callDeepL(array $texts, string $targetLang, bool $isHtml, string $apiKey): ?array
