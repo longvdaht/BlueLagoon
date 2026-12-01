@@ -214,6 +214,22 @@ class XclearDeepLAdmin
             $posts = array_merge($posts, $templates);
         }
 
+        // Split into one table per content type.
+        $groupLabels = [
+            'page'              => ['📄', 'Pages'],
+            'product'           => ['🛒', 'Products'],
+            'project'           => ['🏗️', 'Projects'],
+            'post'              => ['📰', 'Posts'],
+            'elementor_library' => ['🧩', 'Elementor Library (header / footer / archive templates)'],
+        ];
+        $groups = array_fill_keys(array_keys($groupLabels), []);
+        foreach ($posts as $p) {
+            if (isset($groups[$p->post_type])) {
+                $groups[$p->post_type][] = $p;
+            }
+        }
+
+
         $terms = [];
         if ($polylangOk) {
             foreach ($this->termTaxonomies as $tax) {
@@ -291,9 +307,9 @@ class XclearDeepLAdmin
                 </form>
             </div>
 
-            <!-- Translate tool -->
+            <!-- Translation options (shared by every table below) -->
             <div class="postbox" style="padding:0 20px 20px">
-                <h2 class="hndle" style="padding:12px 0"><span>📄 Translate pages / posts / products</span></h2>
+                <h2 class="hndle" style="padding:12px 0"><span>⚙️ Translation options</span></h2>
 
                 <!-- Options bar -->
                 <div style="display:flex;gap:32px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-start">
@@ -339,17 +355,25 @@ class XclearDeepLAdmin
                         </label>
                     </div>
                 </div>
+            </div>
 
-                <?php if (empty($posts)): ?>
-                    <p><em>No published English pages found.<?php echo $polylangOk ? ' Make sure pages are assigned to the English language in Polylang.' : ''; ?></em></p>
-                <?php else: ?>
+            <?php if (empty($posts)): ?>
+                <div class="postbox" style="padding:12px 20px"><em>No published English content found.<?php echo $polylangOk ? ' Make sure content is assigned to the English language in Polylang.' : ''; ?></em></div>
+            <?php endif; ?>
+
+            <?php foreach ($groups as $gType => $gPosts):
+                if (empty($gPosts)) { continue; }
+                [$gIcon, $gLabel] = $groupLabels[$gType];
+            ?>
+            <div class="postbox" style="padding:0 20px 20px" data-group-box="<?php echo esc_attr($gType); ?>">
+                <h2 class="hndle" style="padding:12px 0"><span><?php echo $gIcon . ' ' . esc_html($gLabel); ?> <span style="color:#999;font-weight:400">(<?php echo count($gPosts); ?>)</span></span></h2>
 
                     <!-- Posts table -->
                     <table class="wp-list-table widefat fixed striped" style="margin-bottom:12px">
                         <thead>
                             <tr>
                                 <th style="width:32px">
-                                    <input type="checkbox" id="check-all" title="Select all" checked>
+                                    <input type="checkbox" class="check-all-group" data-group="<?php echo esc_attr($gType); ?>" title="Select all" checked>
                                 </th>
                                 <th>Title</th>
                                 <th style="width:48px;text-align:center">ID</th>
@@ -361,16 +385,15 @@ class XclearDeepLAdmin
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($posts as $post):
+                            <?php foreach ($gPosts as $post):
                                 $translations = pll_get_post_translations($post->ID);
                             ?>
                                 <tr id="post-row-<?php echo $post->ID; ?>">
                                     <td>
-                                        <input type="checkbox" class="post-check" value="<?php echo $post->ID; ?>" checked>
+                                        <input type="checkbox" class="post-check" data-group="<?php echo esc_attr($gType); ?>" value="<?php echo $post->ID; ?>" checked>
                                     </td>
                                     <td>
                                         <strong><?php echo esc_html($post->post_title ?: '(no title)'); ?></strong>
-                                        <span style="color:#999;font-size:11px;margin-left:4px"><?php echo esc_html($post->post_type); ?></span>
                                     </td>
                                     <td style="text-align:center;color:#999"><?php echo $post->ID; ?></td>
                                     <?php foreach ($this->langMap as $code => $info):
@@ -401,19 +424,17 @@ class XclearDeepLAdmin
                             <?php endforeach; ?>
                         </tbody>
                     </table>
-
                     <!-- Action bar -->
                     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
-                        <button class="button" id="btn-select-all">Select all</button>
-                        <button class="button" id="btn-deselect-all">Deselect all</button>
-                        <button class="button button-primary" id="btn-translate" <?php echo ($savedKey || $savedClaudeKey) ? '' : 'disabled title="Save an API key first"'; ?>>
-                            ▶ Translate selected
+                        <button class="button btn-select-group" data-group="<?php echo esc_attr($gType); ?>">Select all</button>
+                        <button class="button btn-deselect-group" data-group="<?php echo esc_attr($gType); ?>">Deselect all</button>
+                        <button class="button button-primary btn-translate" data-group="<?php echo esc_attr($gType); ?>" <?php echo ($savedKey || $savedClaudeKey) ? '' : 'disabled title="Save an API key first"'; ?>>
+                            ▶ Translate selected <?php echo esc_html(strtolower($gLabel)); ?>
                         </button>
-                        <span id="translate-status" style="color:#666;font-size:13px"></span>
+                        <span class="translate-status" data-group="<?php echo esc_attr($gType); ?>" style="color:#666;font-size:13px"></span>
                     </div>
-
-                <?php endif; ?>
             </div>
+            <?php endforeach; ?>
 
             <!-- Translate categories -->
             <div class="postbox" style="padding:0 20px 20px">
@@ -533,16 +554,19 @@ class XclearDeepLAdmin
             }
 
             // ── Checkbox controls
-            $('#check-all').on('change', function () {
-                $('.post-check').prop('checked', this.checked);
+            function groupSel(cls, g) { return $(cls).filter(function () { return $(this).data('group') === g; }); }
+            $('.check-all-group').on('change', function () {
+                groupSel('.post-check', $(this).data('group')).prop('checked', this.checked);
             });
-            $('#btn-select-all').on('click', function (e) {
+            $('.btn-select-group').on('click', function (e) {
                 e.preventDefault();
-                $('.post-check, #check-all').prop('checked', true);
+                const g = $(this).data('group');
+                groupSel('.post-check', g).add(groupSel('.check-all-group', g)).prop('checked', true);
             });
-            $('#btn-deselect-all').on('click', function (e) {
+            $('.btn-deselect-group').on('click', function (e) {
                 e.preventDefault();
-                $('.post-check, #check-all').prop('checked', false);
+                const g = $(this).data('group');
+                groupSel('.post-check', g).add(groupSel('.check-all-group', g)).prop('checked', false);
             });
             $('#check-all-terms').on('change', function () {
                 $('.term-check').prop('checked', this.checked);
@@ -560,10 +584,13 @@ class XclearDeepLAdmin
             });
 
             // ── Main translate
-            $('#btn-translate').on('click', function (e) {
+            $('.btn-translate').on('click', function (e) {
                 e.preventDefault();
 
-                const postIds    = $('.post-check:checked').map(function () { return this.value; }).get();
+                const group      = $(this).data('group');
+                const $status    = groupSel('.translate-status', group);
+                const $allBtns   = $('.btn-translate');
+                const postIds    = groupSel('.post-check', group).filter(':checked').map(function () { return this.value; }).get();
                 const langs      = $('.lang-check:checked').map(function () { return this.value; }).get();
                 const engine     = $('input[name="engine"]:checked').val() || 'deepl';
                 const titles     = $('#opt-titles').is(':checked') ? 1 : 0;
@@ -571,11 +598,11 @@ class XclearDeepLAdmin
                 const linksOnly  = $('#opt-linksonly').is(':checked') ? 1 : 0;
                 const dryRun     = $('#opt-dryrun').is(':checked') ? 1 : 0;
 
-                if (! postIds.length) { alert('Select at least one page.'); return; }
+                if (! postIds.length) { alert('Select at least one item.'); return; }
                 if (! langs.length)   { alert('Select at least one language.'); return; }
 
-                $('#btn-translate').prop('disabled', true);
-                $('#translate-status').text('');
+                $allBtns.prop('disabled', true);
+                $status.text('');
 
                 if (dryRun) log('⚠ DRY RUN — no changes will be saved\n', '#f0a500');
 
@@ -593,14 +620,14 @@ class XclearDeepLAdmin
 
                 function processNext() {
                     if (idx >= jobs.length) {
-                        $('#btn-translate').prop('disabled', false);
-                        $('#translate-status').text('✓ Done');
+                        $allBtns.prop('disabled', false);
+                        $status.text('✓ Done');
                         log('\n✓ All done.', '#46b450');
                         return;
                     }
 
                     const job = jobs[idx++];
-                    $('#translate-status').text('(' + idx + '/' + jobs.length + ') post #' + job.postId + ' [' + job.lang + ']…');
+                    $status.text('(' + idx + '/' + jobs.length + ') post #' + job.postId + ' [' + job.lang + ']…');
 
                     $.post(AJAXURL, {
                         action:           AJAX_ACT,
@@ -627,8 +654,8 @@ class XclearDeepLAdmin
                             log('  ✘ ' + (res.data && res.data.message ? res.data.message : 'Unknown error'), '#f86368');
                         }
                         if (quotaHit) {
-                            $('#btn-translate').prop('disabled', false);
-                            $('#translate-status').text('✘ Stopped (quota exceeded)');
+                            $allBtns.prop('disabled', false);
+                            $status.text('✘ Stopped (quota exceeded)');
                             log('\n✘ DeepL quota exceeded — stopped remaining ' + (jobs.length - idx) + ' job(s). Nothing further was translated.', '#f86368');
                             return;
                         }
