@@ -16,7 +16,6 @@ wp-config.php
 wp-content/debug.log
 
 # WordPress Content: Uploads, Cache, Backups
-wp-content/uploads/
 wp-content/blogs.dir/
 wp-content/upgrade/
 wp-content/upgrade-temp-backup/
