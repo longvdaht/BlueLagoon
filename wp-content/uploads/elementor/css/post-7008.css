@@ -61,6 +61,12 @@
 
 .elementor-7008 .elementor-element.elementor-element-6cfc876 .xclear-app-cards__badge{
     padding: 0;
+}
+
+.elementor-7008 .elementor-element.elementor-element-6cfc876 img{
+    height: 280px;
+    width: 100%;
+    object-fit: cover;
 }/* End custom CSS */
 /* Start custom CSS for xclear_hero_banner_widget, class: .elementor-element-6509df2 */.elementor-7008 .elementor-element.elementor-element-6509df2 .xclear-hero-banner__badge-dot {
     width: 8px;
