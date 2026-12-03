@@ -17,6 +17,7 @@ wp-content/debug.log
 
 # WordPress Content: Uploads, Cache, Backups
 wp-content/blogs.dir/
+wp-content/uploads/
 wp-content/upgrade/
 wp-content/upgrade-temp-backup/
 wp-content/ai1wm-backups/
