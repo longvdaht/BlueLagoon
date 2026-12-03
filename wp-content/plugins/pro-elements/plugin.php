@@ -204,6 +204,11 @@ class Plugin {
 	public function enqueue_styles(): void {}
 
 	public function enqueue_frontend_scripts() {
+		if ( ! $this->should_enqueue_v3_frontend_scripts() ) {
+			$this->boot_atomic_frontend_without_v3();
+			return;
+		}
+
 		$suffix = $this->get_assets_suffix();
 
 		wp_enqueue_script(
@@ -268,14 +273,6 @@ class Plugin {
 
 	public function register_frontend_scripts() {
 		$suffix = $this->get_assets_suffix();
-
-		wp_register_script(
-			'elementor-pro-webpack-runtime',
-			ELEMENTOR_PRO_URL . 'assets/js/webpack-pro.runtime' . $suffix . '.js',
-			[],
-			ELEMENTOR_PRO_VERSION,
-			true
-		);
 
 		wp_register_script(
 			'pro-elements-handlers',
@@ -367,9 +364,30 @@ class Plugin {
 		$document->update_meta( '_elementor_pro_version', ELEMENTOR_PRO_VERSION );
 	}
 
+	private function should_enqueue_v3_frontend_scripts(): bool {
+		if ( self::elementor()->preview->is_preview_mode() ) {
+			return true;
+		}
+
+		return wp_script_is( 'elementor-frontend', 'enqueued' );
+	}
+
+	private function boot_atomic_frontend_without_v3(): void {
+		$needs_atomic_runtime = wp_script_is( 'elementor-v2-frontend-handlers', 'enqueued' )
+			|| wp_script_is( 'elementor-v2-form-handlers', 'enqueued' )
+			|| wp_script_is( 'elementor-v2-action-link-handlers', 'enqueued' );
+
+		if ( ! $needs_atomic_runtime ) {
+			return;
+		}
+
+		// Core already attached `elementorFrontendConfig` to this handle in `print_config()`.
+		// Atomic forms read `urls.ajaxurl` and `nonces.atomicFormsSendForm` from it.
+		wp_enqueue_script( 'elementor-frontend' );
+	}
+
 	private function get_frontend_depends() {
 		$frontend_depends = [
-			'elementor-pro-webpack-runtime',
 			'elementor-frontend-modules',
 		];
 
@@ -409,7 +427,7 @@ class Plugin {
 		add_action( 'elementor/frontend/before_register_scripts', [ $this, 'register_frontend_scripts' ] );
 		add_action( 'elementor/preview/enqueue_scripts', [ $this, 'register_preview_scripts' ] );
 
-		add_action( 'elementor/frontend/before_enqueue_scripts', [ $this, 'enqueue_frontend_scripts' ] );
+		add_action( 'elementor/frontend/after_enqueue_scripts', [ $this, 'enqueue_frontend_scripts' ] );
 
 		add_filter( 'elementor/core/breakpoints/get_stylesheet_template', [ $this, 'get_responsive_stylesheet_templates' ] );
 		add_action( 'elementor/document/save_version', [ $this, 'on_document_save_version' ] );
@@ -478,33 +496,31 @@ class Plugin {
 
 		if ( is_user_logged_in() ) {
 			$this->integrations = new Integrations_Manager(); // TODO: This one is safe to move out of the condition.
-
 			$this->notifications = new Notifications_Manager();
-
-
-
 			if ( is_admin() ) {
 			$this->admin = new Admin();
-
-				require_once __DIR__ . '/updater/updater.php';
-				$config = array(
-					'slug'               => 'pro-elements.php',
-					'plugin_basename'    => ELEMENTOR_PRO_PLUGIN_BASE,
-					'proper_folder_name' => 'pro-elements',
-					'api_url'            => 'https://api.github.com/repos/proelements/proelements',
-					'raw_url'            => 'https://raw.githubusercontent.com/proelements/proelements/master',
-					'github_url'         => 'https://github.com/proelements/proelements',
-					'zip_url'            => 'https://github.com/proelements/proelements/archive/v{release_version}.zip',
-					'sslverify'          => true,
-					'requires'           => '5.0',
-					'tested'             => '5.4.2',
-					'readme'             => 'README.md',
-					'access_token'       => '',
-				);
-				new Updater( $config );
 		}
 
 		Maintenance::init();
+		}
+
+		if ( is_admin() || wp_doing_cron() ) {
+			require_once __DIR__ . '/updater/updater.php';
+			$config = array(
+				'slug'               => 'pro-elements.php',
+				'plugin_basename'    => ELEMENTOR_PRO_PLUGIN_BASE,
+				'proper_folder_name' => 'pro-elements',
+				'api_url'            => 'https://api.github.com/repos/proelements/proelements',
+				'raw_url'            => 'https://raw.githubusercontent.com/proelements/proelements/master',
+				'github_url'         => 'https://github.com/proelements/proelements',
+				'zip_url'            => 'https://github.com/proelements/proelements/archive/v{release_version}.zip',
+				'sslverify'          => true,
+				'requires'           => '5.0',
+				'tested'             => '5.4.2',
+				'readme'             => 'README.md',
+				'access_token'       => '',
+			);
+			new Updater( $config );
 		}
 	}
 

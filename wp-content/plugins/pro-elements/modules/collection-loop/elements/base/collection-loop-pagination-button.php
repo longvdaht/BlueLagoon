@@ -13,6 +13,7 @@ use Elementor\Modules\AtomicWidgets\PropTypes\Dimensions_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Html_V3_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Primitives\String_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Size_Prop_Type;
+use Elementor\Modules\AtomicWidgets\Styles\Size_Constants;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Definition;
 use Elementor\Modules\AtomicWidgets\Styles\Style_States;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Variant;
@@ -26,6 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 abstract class Collection_Loop_Pagination_Button extends Atomic_Element_Base {
 	use Has_Element_Template;
 	use Has_Pagination_Context;
+
+	public static function get_computed_html_tag( array $settings ): string {
+		return 'a';
+	}
 
 	const BASE_STYLE_KEY = 'base';
 
@@ -98,6 +103,10 @@ abstract class Collection_Loop_Pagination_Button extends Atomic_Element_Base {
 				->add_variant(
 					Style_Variant::make()
 						->add_prop( 'display', String_Prop_Type::generate( 'inline-flex' ) )
+						->add_prop( 'width', Size_Prop_Type::generate( [
+							'size' => '',
+							'unit' => Size_Constants::UNIT_AUTO,
+						] ) )
 						->add_prop( 'align-items', String_Prop_Type::generate( 'center' ) )
 						->add_prop( 'gap', Size_Prop_Type::generate( [
 							'size' => 8,
@@ -126,15 +135,17 @@ abstract class Collection_Loop_Pagination_Button extends Atomic_Element_Base {
 	}
 
 	protected function define_default_children() {
+		$paragraph_value = class_exists( 'Elementor\Modules\AtomicWidgets\PropTypes\Escaped_Html_Prop_Type' )
+			? 'Elementor\Modules\AtomicWidgets\PropTypes\Escaped_Html_Prop_Type'::generate( static::get_default_label() )
+			: Html_V3_Prop_Type::generate( [
+				'content' => String_Prop_Type::generate( static::get_default_label() ),
+				'children' => [],
+			] );
+
 		return [
 			Atomic_Paragraph::generate()
 				->settings( [
-					'paragraph' => class_exists( 'Elementor\Modules\AtomicWidgets\PropTypes\Escaped_Html_Prop_Type' )
-						? \Elementor\Modules\AtomicWidgets\PropTypes\Escaped_Html_Prop_Type::generate( static::get_default_label() )
-						: Html_V3_Prop_Type::generate( [
-							'content' => String_Prop_Type::generate( static::get_default_label() ),
-							'children' => [],
-						] ),
+					'paragraph' => $paragraph_value,
 					'tag' => String_Prop_Type::generate( 'span' ),
 				] )
 				->build(),
