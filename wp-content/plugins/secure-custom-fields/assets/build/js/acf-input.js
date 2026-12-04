@@ -3813,7 +3813,7 @@ __webpack_require__.r(__webpack_exports__);
       var map = {
         street_number: ['street_number'],
         street_name: ['street_address', 'route'],
-        city: ['locality', 'postal_town'],
+        city: ['locality', 'postal_town', 'sublocality', 'neighborhood'],
         state: ['administrative_area_level_1', 'administrative_area_level_2', 'administrative_area_level_3', 'administrative_area_level_4', 'administrative_area_level_5'],
         post_code: ['postal_code'],
         country: ['country']
@@ -3826,10 +3826,12 @@ __webpack_require__.r(__webpack_exports__);
         // Loop over address components.
         for (var i = 0; i < obj.address_components.length; i++) {
           var component = obj.address_components[i];
-          var component_type = component.types[0];
 
-          // Look for matching component type.
-          if (keywords.indexOf(component_type) !== -1) {
+          // Look for a matching component type.
+          var isMatch = component.types.some(function (type) {
+            return keywords.indexOf(type) !== -1;
+          });
+          if (isMatch) {
             // Append to result.
             result[k] = component.long_name;
 
@@ -4420,6 +4422,12 @@ __webpack_require__.r(__webpack_exports__);
         attachment.url = size.url;
         attachment.width = size.width;
         attachment.height = size.height;
+      }
+
+      // Show the file type icon for attachments that are not images.
+      if (!size && attachment.type && 'image' !== attachment.type && attachment.icon) {
+        attachment.url = attachment.icon;
+        attachment.alt = attachment.alt || attachment.title;
       }
 
       // Return.
@@ -5196,9 +5204,13 @@ __webpack_require__.r(__webpack_exports__);
         return;
       }
 
-      // Wait until the list can be scrolled
-      const $list = this.$list('choices');
+      // Load the next page when the list is scrolled to the bottom. Posts the current user can't read are
+      // left out of results, so a page may add too few choices to scroll, or none, so this also runs
+      // after each page loads, and when a hidden field is shown.
+      var $list = this.$list('choices');
       if (!$list.is(':visible')) {
+        // Fields inside a Group, or in a meta box that was collapsed, aren't sent the showField event, so
+        // also resume once the list comes into view.
         if (!this.get('waitingForView')) {
           this.set('waitingForView', true);
           acf.onceInView($list, this.proxy(function () {
@@ -5208,8 +5220,6 @@ __webpack_require__.r(__webpack_exports__);
         }
         return;
       }
-
-      // Scrolled to bottom
       var scrollTop = Math.ceil($list.scrollTop());
       var scrollHeight = Math.ceil($list[0].scrollHeight);
       var innerHeight = Math.ceil($list.innerHeight());
@@ -5369,7 +5379,7 @@ __webpack_require__.r(__webpack_exports__);
 
       // add to this.o
       const ajaxData = this.getAjaxData();
-      const ajaxDataJson = JSON.stringify(ajaxData);
+      const query = JSON.stringify(ajaxData);
 
       // clear html if is new query
       var $choiceslist = this.$list('choices');
@@ -5383,18 +5393,18 @@ __webpack_require__.r(__webpack_exports__);
       this.set('loading', true);
 
       // callback
-      var onComplete = function (jqXHR, status) {
+      const onComplete = function (jqXHR, status) {
         this.set('loading', false);
         $loading.remove();
 
-        // Keep loading while the list doesn't fill up, unless the query has changed
-        if ('success' === status && JSON.stringify(this.getAjaxData()) === ajaxDataJson) {
+        // Only page on if the search hasn't changed since this page was requested.
+        if ('success' === status && JSON.stringify(this.getAjaxData()) === query) {
           this.maybeFetchMore();
         }
       };
       var onSuccess = function (json) {
-        // This page's posts were all left out, but later pages may have more
-        if (json && json.more && !(json.results && json.results.length)) {
+        // A page can be empty when the current user can't read any of its posts, so keep paging.
+        if (json && json.more && (!json.results || !json.results.length)) {
           this.set('more', true);
           return;
         }
@@ -5404,7 +5414,7 @@ __webpack_require__.r(__webpack_exports__);
           // prevent pagination
           this.set('more', false);
 
-          // add message
+          // add message, also when earlier pages were empty
           if (!$choiceslist.find('.acf-rel-item').length) {
             this.$list('choices').append('<li>' + acf.__('No matches found') + '</li>');
           }
@@ -8559,6 +8569,7 @@ __webpack_require__.r(__webpack_exports__);
       this.customizeAttachmentFilters();
       this.customizeAttachmentCompat();
       this.customizeAttachmentLibrary();
+      this.customizeQuery();
     },
     customizeAttachmentsButton: function () {
       // validate
@@ -8792,6 +8803,41 @@ __webpack_require__.r(__webpack_exports__);
           return AttachmentLibrary.prototype.toggleSelection.apply(this, arguments);
         }
       });
+    },
+    /**
+     * Hides the _acfuploader arg from wp.media.model.Query initialize.
+     *
+     * A Query only watches the uploader queue for new uploads when its
+     * args contain known keys. Queries created after the first one, for
+     * example after a search returns no results, inherit _acfuploader
+     * from the mirrored args, so new uploads stopped showing up. The arg
+     * is removed while the Query initializes and restored afterwards, so
+     * it is still sent with the AJAX request.
+     *
+     * @since SCF 6.9.10
+     */
+    customizeQuery: function () {
+      // validate
+      if (!acf.isset(wp, 'media', 'model', 'Query')) {
+        return;
+      }
+
+      // vars
+      const Query = wp.media.model.Query;
+      const initialize = Query.prototype.initialize;
+
+      // extend
+      Query.prototype.initialize = function (models, options) {
+        const args = acf.isget(options, 'args');
+        const acfuploader = acf.isget(args, '_acfuploader');
+        if (acfuploader) {
+          delete args._acfuploader;
+        }
+        initialize.apply(this, arguments);
+        if (acfuploader) {
+          args._acfuploader = acfuploader;
+        }
+      };
     }
   });
 })(jQuery);
@@ -9246,10 +9292,12 @@ __webpack_require__.r(__webpack_exports__);
     renderPostScreen: function (data) {
       // Helper function to copy events
       var copyEvents = function ($from, $to) {
-        var events = $._data($from[0]).events;
-        for (var type in events) {
-          for (var i = 0; i < events[type].length; i++) {
-            $to.on(type, events[type][i].handler);
+        if ($from.length) {
+          var events = $._data($from[0]).events;
+          for (var type in events) {
+            for (var i = 0; i < events[type].length; i++) {
+              $to.on(type, events[type][i].handler);
+            }
           }
         }
       };
@@ -9320,8 +9368,8 @@ __webpack_require__.r(__webpack_exports__);
 
           // Copy default WP events onto metabox.
           if ($('.postbox').length) {
-            copyEvents($('.postbox .handlediv').first(), $postbox.children('.handlediv'));
-            copyEvents($('.postbox .hndle').first(), $postbox.children('.hndle'));
+            copyEvents($('.postbox .handlediv').first(), $postbox.find('.handlediv'));
+            copyEvents($('.postbox .hndle').first(), $postbox.find('.hndle'));
           }
 
           // Append metabox to the bottom of "side-sortables".
@@ -10017,7 +10065,8 @@ __webpack_require__.r(__webpack_exports__);
         $prevGroup = $group;
       });
 
-      // Remove the "No results" message once a later page has added options
+      // A page can be empty when the current user can't read any of its posts. Select2 then shows
+      // its "No results found" message, and doesn't remove it when later pages add results.
       const $results = $('.select2-container--open .select2-results__options').first();
       if ($results.children('.select2-results__option:not(.select2-results__message):not(.loading-results)').length) {
         $results.children('.select2-results__message').remove();

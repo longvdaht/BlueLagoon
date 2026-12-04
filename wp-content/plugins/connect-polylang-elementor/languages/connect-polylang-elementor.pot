@@ -1,21 +1,22 @@
-# Copyright (C) 2025 Creame
+# Copyright (C) 2026 Creame
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Connect Polylang for Elementor 2.5.5\n"
+"Project-Id-Version: Connect Polylang for Elementor 2.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/connect-polylang-elementor\n"
 "Last-Translator: Pacotole <pacotole@crea.me>\n"
 "Language-Team: Creame <hola@crea.me>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-30T15:57:06+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:40:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: connect-polylang-elementor\n"
 
 #. Plugin Name of the plugin
 #: connect-polylang-elementor.php
+#: admin/dashboard/cpel-dashboard.php:142
 msgid "Connect Polylang for Elementor"
 msgstr ""
 
@@ -37,6 +38,227 @@ msgstr ""
 #. Author URI of the plugin
 #: connect-polylang-elementor.php
 msgid "https://crea.me/"
+msgstr ""
+
+#: admin/class-cpel-autopoly-notice.php:128
+msgid "Translate your pages and posts with one click using AutoPoly. Save time and effort."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:175
+msgid "English"
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:181
+msgid "Français"
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:271
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:276
+msgid "Invalid nonce."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:283
+msgid "Invalid data."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:290
+msgid "Settings saved successfully."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:301
+msgid "Sorry, you are not allowed to install plugins on this site."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:310
+msgid "Invalid security token."
+msgstr ""
+
+#: admin/class-cpel-floating-switcher-settings.php:360
+msgid "AutoPoly plugin installed and activated successfully!"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:116
+#: admin/dashboard/cpel-dashboard.php:117
+msgid "Connect Polylang"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:145
+msgid "Get Support"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:146
+msgid "Documentation"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:147
+msgid "★★★★★ Rate Now"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:154
+msgid "Get Started"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:155
+msgid "Floating Language Switcher"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:189
+msgid "No languages configured!"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:190
+msgid "Please configure at least two languages in Polylang settings."
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:268
+msgid "Applying..."
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:269
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1177
+msgid "Applied"
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:270
+msgid "Language assigned successfully."
+msgstr ""
+
+#: admin/dashboard/cpel-dashboard.php:286
+#: admin/dashboard/cpel-dashboard.php:304
+msgid "You are not allowed to perform this action."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:41
+msgid "Quick Start Guide"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: admin/dashboard/includes/get-started-content.php:47
+#, php-format
+msgid "Thanks for using %s."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:53
+msgid "Build a multilingual Elementor website, manage templates, and add an easy-to-use language switcher with Polylang."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:62
+msgid "Translate Elementor Templates"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:72
+msgid "Notice: Assign default language to pre-published Elementor Templates."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:80
+msgid "Apply Now"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:93
+msgid "From your WordPress Dashboard, Navigate to"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:94
+msgid "Templates > Saved Templates."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:98
+msgid "Create a new Elementor template or edit an existing one."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:99
+msgid "Use Polylang's language options to add translations for the template."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:100
+msgid "Translate the content and save the template."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:101
+msgid "Each translated template will be linked automatically, ensuring the correct language version is displayed on your website."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:109
+msgid "Go to Template Settings"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:117
+#: admin/dashboard/includes/get-started-content.php:157
+#: helpers/cpel-helpers.php:253
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:571
+msgid "View Docs"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:127
+msgid "Add Language Switcher Widget"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:132
+msgid "Edit your header template with Elementor Editor."
+msgstr ""
+
+#. translators: search keyword.
+#: admin/dashboard/includes/get-started-content.php:137
+#, php-format
+msgid "Search for %s in the widgets panel."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:138
+msgid "Language Switcher"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:142
+msgid "Customize layout (dropdown, flags, etc.) and styling in the widget settings."
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:149
+msgid "Go to Widget Settings"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:167
+msgid "Video Tutorial"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:177
+msgid "Connect Polylang for Elementor Tutorial"
+msgstr ""
+
+#: admin/dashboard/includes/get-started-content.php:192
+msgid "Watch on YouTube"
+msgstr ""
+
+#: helpers/cpel-helpers.php:167
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:486
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:617
+msgid "Go to Settings"
+msgstr ""
+
+#: helpers/cpel-helpers.php:170
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:488
+msgid "Activate"
+msgstr ""
+
+#: helpers/cpel-helpers.php:172
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:489
+msgid "Install AutoPoly"
+msgstr ""
+
+#: helpers/cpel-helpers.php:209
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:513
+msgid "AutoPoly logo"
+msgstr ""
+
+#: helpers/cpel-helpers.php:216
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:525
+msgid "AutoPoly - AI Translation For Polylang"
+msgstr ""
+
+#: helpers/cpel-helpers.php:221
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:531
+msgid "Automatically translate pages and posts built with Elementor or Gutenberg using AI in one click. Save time and effort."
 msgstr ""
 
 #. translators: Title attribute for Polylang settings link
@@ -67,16 +289,37 @@ msgstr ""
 msgid "AI Translation"
 msgstr ""
 
-#: includes/admin-extras.php:98
-msgid "Affiliated"
+#: includes/class-cpel-floating-switcher-frontend.php:405
+msgid "Website language selector"
 msgstr ""
 
-#: includes/connect-plugins.php:694
+#: includes/class-cpel-floating-switcher-frontend.php:418
+msgid "Available languages"
+msgstr ""
+
+#: includes/class-cpel-floating-switcher-frontend.php:472
+msgid "Change language"
+msgstr ""
+
+#: includes/connect-plugins.php:901
 #, php-format
 msgid "Add a translation — %s"
 msgstr ""
 
-#: includes/connect-plugins.php:838
+#: includes/connect-plugins.php:902
+#: includes/connect-plugins.php:1181
+#, php-format
+msgid "Add a translation in %s"
+msgstr ""
+
+#: includes/connect-plugins.php:911
+#: includes/connect-plugins.php:1132
+#: includes/dynamic-tags/manager.php:40
+#: includes/finder/polylang-category.php:29
+msgid "Languages"
+msgstr ""
+
+#: includes/connect-plugins.php:1045
 #, php-format
 msgid "(from %s)"
 msgstr ""
@@ -96,8 +339,13 @@ msgstr ""
 msgid "Current Language"
 msgstr ""
 
+#: includes/dynamic-tags/language-flag.php:36
+#: includes/dynamic-tags/tag-trait.php:24
+msgid "Language"
+msgstr ""
+
 #: includes/dynamic-tags/language-flag.php:46
-#: includes/widgets/polylang-language-switcher.php:548
+#: includes/widgets/polylang-language-switcher.php:557
 msgid "Scalable Image"
 msgstr ""
 
@@ -165,52 +413,408 @@ msgstr ""
 msgid "When language is:"
 msgstr ""
 
+#: includes/widgets/polylang-language-switcher.php:55
+#: includes/widgets/polylang-language-switcher.php:176
+msgid "Language switcher"
+msgstr ""
+
 #: includes/widgets/polylang-language-switcher.php:104
 msgctxt "Comma separated keywords"
 msgid "languages, switcher, polylang, multilingual, flags, countries, country"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:179
-#: includes/widgets/polylang-language-switcher.php:450
+#: includes/widgets/polylang-language-switcher.php:174
+msgid "Switcher name"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:188
+#: includes/widgets/polylang-language-switcher.php:459
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:932
 msgid "Dropdown"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:258
+#: includes/widgets/polylang-language-switcher.php:226
+msgid "Hides the current language"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:237
+msgid "Hides languages with no translation"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:247
+msgid "Displays flags"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:257
+msgid "Displays language names"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:267
 msgid "Displays language codes"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:271
+#: includes/widgets/polylang-language-switcher.php:280
 msgid "Main Menu"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:399
+#: includes/widgets/polylang-language-switcher.php:408
 msgid "Horizontal Padding"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:414
+#: includes/widgets/polylang-language-switcher.php:423
 msgid "Vertical Padding"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:459
+#: includes/widgets/polylang-language-switcher.php:468
 msgid "Drop"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:462
+#: includes/widgets/polylang-language-switcher.php:471
 msgid "On Click"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:463
+#: includes/widgets/polylang-language-switcher.php:472
 msgid "On Mouse Hover"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:473
+#: includes/widgets/polylang-language-switcher.php:482
 msgid "Drop Direction"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:611
+#: includes/widgets/polylang-language-switcher.php:486
+msgid "Down"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:490
+msgid "Up"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:548
+msgid "Flag"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:622
 msgid "Language Name"
 msgstr ""
 
-#: includes/widgets/polylang-language-switcher.php:641
+#: includes/widgets/polylang-language-switcher.php:631
+#: includes/widgets/polylang-language-switcher.php:671
+msgid "Text Indent"
+msgstr ""
+
+#: includes/widgets/polylang-language-switcher.php:652
 msgid "Language Code"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:89
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1412
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1442
+msgid "Default"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:100
+msgid "Dark"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:111
+msgid "Border"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:122
+msgid "Transparent"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:219
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:223
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:229
+msgid "Failed to save settings"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:347
+msgid "Switcher Preview"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:362
+msgid "View Documentation"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:364
+msgid "Open documentation in new tab"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:386
+msgid "Watch Video Tutorial"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:388
+msgid "Open video tutorial in new tab"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:435
+msgid "Switcher is Disabled"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:440
+msgid "Enable the floating switcher to see the preview"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:469
+msgid "Hover over the language switcher to see it in action!"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:586
+msgid "Activating..."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:586
+msgid "Installing..."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:620
+msgid "Plugin installed and activated successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:623
+msgid "Failed to install plugin. Please try again."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:628
+msgid "Network error. Please check your connection and try again."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:822
+msgid "Saving..."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:823
+msgid "Save changes"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:832
+msgid "Revert to last saved values"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:851
+msgid "Revert changes"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:879
+msgid "Floating Language Switcher Settings"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:895
+msgid "Enable Floating Language Switcher"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:901
+msgid "Switcher is enabled"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:902
+msgid "Switcher is disabled"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:918
+msgid "Switcher Type"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:943
+msgid "Side by Side"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:961
+msgid "Apply a Preset"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1033
+msgid "Are you sure you want to apply the "
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1038
+msgid " preset?"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1043
+msgid "It will override your current settings."
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1058
+msgid "Apply Preset"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1067
+msgid "Cancel"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1179
+#, js-format
+msgid "Apply %s Preset"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1204
+msgid "Customize Design"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1214
+msgid "Background color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1219
+msgid "Background hover color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1224
+msgid "Text color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1229
+msgid "Text hover color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1234
+msgid "Switcher border color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1240
+msgid "Switcher border width"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1251
+msgid "Switcher animations"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1263
+msgid "Normal"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1267
+msgid "Large"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1270
+msgid "Flag and text size"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1282
+msgid "Rectangle (4:3)"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1286
+msgid "Square (1:1)"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1289
+msgid "Flag icons shape"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1295
+msgid "Flag icons border radius"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1304
+msgid "Enable custom CSS"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1329
+msgid "Customize Layout"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1355
+msgid "Desktop"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1367
+msgid "Mobile"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1385
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1714
+msgid "Bottom Right"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1389
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1715
+msgid "Bottom Left"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1393
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1713
+msgid "Top Right"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1397
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1712
+msgid "Top Left"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1400
+msgid "Switcher Position"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1416
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1446
+msgid "Custom"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1419
+msgid "Switcher Width"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1429
+msgid "Custom Width"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1449
+msgid "Switcher Padding"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1459
+msgid "Custom Padding"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1472
+msgid "Before Language"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1476
+msgid "After Language"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1480
+msgid "Hide Icons"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1483
+msgid "Flag Icons Position"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1495
+msgid "Full Names"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1499
+msgid "Short Names"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1503
+msgid "No Names"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1506
+msgid "Language Names"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1637
+msgid "Pick a color"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1724
+msgid "Switcher border radius"
+msgstr ""
+
+#: admin/dashboard/assets/js/cpel-floating-switcher-app.js:1770
+msgid "Write custom CSS here..."
 msgstr ""

@@ -5,7 +5,7 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
   class MeowKit_MFRH_Admin {
     public static $loaded = false;
     public static $version = '5.1';
-    public static $admin_version = '5.1';
+    public static $admin_version = '5.3';
     public static $network_license_modal_added = false;
     public static $network_license_plugins = [];
 
@@ -197,6 +197,8 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
         add_filter( 'meowapps_plugins_status', [ $this, 'status_row' ] );
         // The site facts the Health tab explains, printed in the footer by the newest copy only.
         add_action( 'admin_footer', [ $this, 'print_site_facts' ] );
+        // Whether AI Engine is active or only installed, for the AI Engine switch in block headers.
+        add_action( 'admin_footer', [ $this, 'print_ai_engine_status' ] );
         // Free builds: the Pro prices for the hover card on the silver header tile.
         if ( !$this->isPro ) {
           add_action( 'admin_footer', [ $this, 'print_pro_prices' ] );
@@ -496,6 +498,12 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
     }
 
     public function admin_notices_licensed_free() {
+      // Pro-only add-ons (mwai-*) have no premium/ folder, so isPro is false although they ARE the
+      // paid plugin. Their licenser is loaded, which never happens in a free build. Without this,
+      // Notifications 0.2.0 offered paying customers a "Remove the license" button (11-03).
+      if ( class_exists( 'MeowKitPro_MFRH_Licenser', false ) ) {
+        return;
+      }
       // Verify the nonce before removing the license from a POST request (CSRF protection).
       if ( isset( $_POST[$this->prefix . '_reset_sub'] )
         && isset( $_POST[ $this->prefix . '_reset_sub_nonce' ] )
@@ -802,6 +810,61 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
       echo '<script>window.meowPrices = Object.assign(window.meowPrices || {}, ' . wp_json_encode( $prices ) . ');</script>';
     }
 
+    /**
+     * window.meowAIEngine for NekoUI's AI Engine switch: On when active, Off (with a link to the
+     * Plugins page) when installed but deactivated, a download icon when missing. JS alone can't
+     * tell "deactivated" from "missing". Printed on any of our admin pages.
+     */
+    public function print_ai_engine_status() {
+      // The newest copy always prints (its line comes later and wins); others only if nobody did yet.
+      // AI Engine 3.9.3 ships the first version of this, without the models, and loads first.
+      if ( empty( $_GET['page'] ) || ( !empty( $GLOBALS['meowapps_ai_engine_status_printed'] ) && !self::is_newest_copy() ) ) {
+        return;
+      }
+      $GLOBALS['meowapps_ai_engine_status_printed'] = true;
+      $status = [
+        'active' => class_exists( 'Meow_MWAI_Core' ),
+        'installed' => file_exists( WP_PLUGIN_DIR . '/ai-engine/ai-engine.php' )
+          || file_exists( WP_PLUGIN_DIR . '/ai-engine-pro/ai-engine-pro.php' ),
+      ];
+      // The default models, for the switch's hover card ("Default · gpt-5.4 (OpenAI)"). Model and
+      // environment names only, never keys. A role without its own environment uses the default one.
+      if ( $status['active'] ) {
+        // AI Engine's own options (defaults filled in, engines with their models), so the nice model
+        // names ("Claude Haiku 4.5") and the defaults match what its settings screen shows.
+        $core = $GLOBALS['mwai_core'] ?? null;
+        $o = $core && method_exists( $core, 'get_all_options' ) ? $core->get_all_options() : get_option( 'mwai_options', [] );
+        $envs = [];
+        foreach ( (array) ( $o['ai_envs'] ?? [] ) as $env ) {
+          if ( !empty( $env['id'] ) ) {
+            $envs[ $env['id'] ] = $env['name'] ?? ( $env['type'] ?? '' );
+          }
+        }
+        $names = [];
+        foreach ( (array) ( $o['ai_engines'] ?? [] ) as $engine ) {
+          foreach ( (array) ( $engine['models'] ?? [] ) as $m ) {
+            if ( !empty( $m['model'] ) && !empty( $m['name'] ) ) {
+              $names[ $m['model'] ] = $m['name'];
+            }
+          }
+        }
+        $default_env = $o['ai_default_env'] ?? '';
+        $models = [];
+        $roles = [ 'Default' => 'ai_default', 'Fast' => 'ai_fast_default', 'Vision' => 'ai_vision_default',
+          'Images' => 'ai_images_default', 'Embeddings' => 'ai_embeddings_default' ];
+        foreach ( $roles as $label => $key ) {
+          if ( empty( $o[ $key . '_model' ] ) ) {
+            continue;
+          }
+          $id = (string) $o[ $key . '_model' ];
+          $env = !empty( $o[ $key . '_env' ] ) ? $o[ $key . '_env' ] : $default_env;
+          $models[] = [ 'role' => $label, 'model' => $names[ $id ] ?? $id, 'env' => $envs[ $env ] ?? '' ];
+        }
+        $status['models'] = $models;
+      }
+      echo '<script>window.meowAIEngine = ' . wp_json_encode( $status ) . ';</script>';
+    }
+
     public function site_facts() {
       global $wpdb, $wp_version;
       if ( !function_exists( 'get_plugins' ) ) {
@@ -835,6 +898,9 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
         'cron_disabled' => defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON,
         // Minutes the oldest scheduled task is overdue: a few is normal, hours means cron isn't running.
         'cron_overdue' => $this->cron_overdue_minutes(),
+        // How many tasks are late out of how many, and the oldest one: a single stuck task
+        // (often left by a removed plugin) is not a cron that stopped.
+        'cron_late' => $this->cron_late_tasks(),
         'theme' => $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ),
         'locale' => get_locale(),
         'timezone' => wp_timezone_string(),
@@ -844,10 +910,38 @@ if ( !class_exists( 'MeowKit_MFRH_Admin' ) ) {
 
     private function cron_overdue_minutes() {
       $crons = function_exists( '_get_cron_array' ) ? _get_cron_array() : [];
-      if ( !is_array( $crons ) || empty( $crons ) ) {
+      // A timestamp can stay behind with no task in it (a plugin that edits the cron list
+      // itself): WordPress never runs or removes it, so it is not a late task (wp.org, 2026-11-22).
+      $crons = is_array( $crons ) ? array_filter( $crons, function ( $hooks ) {
+        return is_array( $hooks ) && !empty( $hooks );
+      } ) : [];
+      if ( empty( $crons ) ) {
         return 0;
       }
       return max( 0, (int) floor( ( time() - min( array_keys( $crons ) ) ) / 60 ) );
+    }
+
+    private function cron_late_tasks() {
+      $crons = function_exists( '_get_cron_array' ) ? _get_cron_array() : [];
+      $out = [ 'late' => 0, 'total' => 0, 'hook' => '' ];
+      if ( !is_array( $crons ) || empty( $crons ) ) {
+        return $out;
+      }
+      ksort( $crons, SORT_NUMERIC );
+      $limit = time() - HOUR_IN_SECONDS;
+      foreach ( $crons as $time => $hooks ) {
+        if ( !is_array( $hooks ) ) {
+          continue;
+        }
+        $out['total'] += count( $hooks );
+        if ( $time < $limit ) {
+          $out['late'] += count( $hooks );
+          if ( $out['hook'] === '' ) {
+            $out['hook'] = (string) array_key_first( $hooks );
+          }
+        }
+      }
+      return $out;
     }
 
     public function admin_meow_apps() {

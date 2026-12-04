@@ -321,6 +321,7 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 		 *
 		 * @date    13/12/2013
 		 * @since   ACF 5.0.0
+		 * @since   SCF 6.9.9 Attachment edit fields render only for users who can edit the attachment.
 		 *
 		 * @param   integer $id    The attachment ID.
 		 * @param   array   $field The field array.
@@ -329,7 +330,7 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 		public function render_attachment( $id, $field ) {
 			// Load attachment data.
 			$attachment = wp_prepare_attachment_for_js( $id );
-			$compat     = get_compat_media_markup( $id );
+			$compat     = current_user_can( 'edit_post', $id ) ? get_compat_media_markup( $id ) : array( 'item' => '' );
 
 			// Get attachment thumbnail (video).
 			if ( isset( $attachment['thumb']['src'] ) ) {
@@ -855,9 +856,20 @@ if ( ! class_exists( 'acf_field_gallery' ) ) :
 				$value = array();
 			}
 
+			$is_image_field = acf_is_image_field( $field );
+
 			foreach ( $value as $attachment_id ) {
-				if ( is_numeric( $attachment_id ) && ! wp_attachment_is_image( $attachment_id ) ) {
-					return __( 'File must be a valid image.', 'secure-custom-fields' );
+				if ( ! is_numeric( $attachment_id ) ) {
+					continue;
+				}
+
+				if ( $is_image_field ) {
+					if ( ! acf_is_valid_image_attachment_id( $attachment_id ) ) {
+						return __( 'File must be a valid image.', 'secure-custom-fields' );
+					}
+				} elseif ( 'attachment' !== get_post_type( (int) $attachment_id ) ) {
+					/* translators: %s: field label */
+					return sprintf( __( '%s requires a valid attachment ID.', 'secure-custom-fields' ), $field['label'] );
 				}
 			}
 

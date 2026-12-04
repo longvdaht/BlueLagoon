@@ -64,6 +64,7 @@ if ( ! class_exists( 'acf_field_flexible_content' ) ) :
 			$this->add_filter( 'acf/clone_field', array( $this, 'clone_any_field' ), 10, 2 );
 			$this->add_filter( 'acf/validate_field', array( $this, 'validate_any_field' ) );
 			$this->add_filter( 'acf/pre_render_fields', array( $this, 'pre_render_fields' ), 10, 2 );
+			$this->add_filter( 'acf/load_meta', array( $this, 'load_meta' ), 10, 2 );
 
 			// field filters
 			$this->add_field_filter( 'acf/get_sub_field', array( $this, 'get_sub_field' ), 10, 3 );
@@ -558,6 +559,11 @@ if ( ! class_exists( 'acf_field_flexible_content' ) ) :
 
 			// loop through rows
 			foreach ( $value as $i => $l ) {
+				// SCF stores rows under the row numbers 0, 1, 2 and so on. Skip any other key: it ends up in input names and meta names.
+				if ( ! is_int( $i ) || $i < 0 ) {
+					continue;
+				}
+
 				// If the layout is disabled, prevent it from showing up on the frontend.
 				if ( $this->should_disable_layout( $i, $disabled_layouts ) ) {
 					continue;
@@ -952,6 +958,38 @@ if ( ! class_exists( 'acf_field_flexible_content' ) ) :
 			$this->layout_meta[ $cache_key ] = $layout_meta;
 
 			return $this->layout_meta[ $cache_key ];
+		}
+
+		/**
+		 * Adds layout meta to the loaded ACF meta so it is copied to revisions (used by previews).
+		 *
+		 * @since SCF 6.9.10
+		 *
+		 * @param array          $meta    The array of loaded ACF meta.
+		 * @param integer|string $post_id The post ID the meta was loaded from.
+		 * @return array
+		 */
+		public function load_meta( $meta, $post_id ) {
+			// Only post meta is copied to revisions.
+			if ( ! is_array( $meta ) || 'post' !== acf_decode_post_id( $post_id )['type'] ) {
+				return $meta;
+			}
+
+			foreach ( $meta as $name => $value ) {
+				// Flexible Content values are arrays of layout names with a reference key.
+				if ( ! isset( $meta[ '_' . $name ] ) || ! is_array( acf_maybe_unserialize( $value ) ) ) {
+					continue;
+				}
+
+				$layout_meta_name = '_' . $name . '_layout_meta';
+				$layout_meta      = acf_get_metadata_by_field( $post_id, array( 'name' => $layout_meta_name ) );
+
+				if ( is_array( $layout_meta ) ) {
+					$meta[ $layout_meta_name ] = $layout_meta;
+				}
+			}
+
+			return $meta;
 		}
 
 		/**
@@ -1741,6 +1779,87 @@ if ( ! class_exists( 'acf_field_flexible_content' ) ) :
 			}
 
 			return $value;
+		}
+
+		/**
+		 * Formats the field value for JSON-LD output.
+		 *
+		 * Mirrors the Repeater field: each layout only outputs the sub fields mapped to a Schema.org
+		 * property, each formatted by its own field type, instead of the REST formatter's copy of
+		 * every sub field. A sub field mapped to a Schema.org type names the layout's @type.
+		 *
+		 * @since 6.9.9
+		 *
+		 * @param mixed          $value   The value of the field.
+		 * @param integer|string $post_id The ID of the post.
+		 * @param array          $field   The field array.
+		 * @return mixed
+		 */
+		public function format_value_for_jsonld( $value, $post_id, $field ) {
+			if ( empty( $value ) || ! is_array( $value ) || empty( $field['layouts'] ) ) {
+				return null;
+			}
+
+			$layouts = array();
+			foreach ( $field['layouts'] as $layout ) {
+				$layouts[ $layout['name'] ] = $layout['sub_fields'];
+			}
+
+			$all_types   = array_keys( \SCF\AI\GEO\SchemaData::get_type_hierarchy() );
+			$all_types[] = 'Thing';
+
+			$items = array();
+
+			foreach ( $value as $row ) {
+				if ( ! is_array( $row ) || empty( $row['acf_fc_layout'] ) || empty( $layouts[ $row['acf_fc_layout'] ] ) ) {
+					continue;
+				}
+
+				$row_data = array();
+				$row_type = null;
+
+				foreach ( $layouts[ $row['acf_fc_layout'] ] as $sub_field ) {
+					$sub_value = $row[ $sub_field['key'] ] ?? $row[ $sub_field['name'] ] ?? null;
+
+					if ( null === $sub_value ) {
+						continue;
+					}
+
+					$schema_property = $sub_field['schema_property'] ?? '';
+
+					if ( empty( $schema_property ) ) {
+						continue;
+					}
+
+					if ( in_array( $schema_property, $all_types, true ) ) {
+						$row_type = $schema_property;
+						continue;
+					}
+
+					$property_name   = \SCF\AI\GEO\Schema::get_property_name( $schema_property );
+					$formatted_value = \SCF\AI\GEO\GEO::format_field_value_for_jsonld( $sub_value, $sub_field );
+
+					if ( null !== $formatted_value ) {
+						$row_data[ $property_name ] = $formatted_value;
+					}
+				}
+
+				if ( $row_type ) {
+					$row_data = array_merge( array( '@type' => $row_type ), $row_data );
+				}
+
+				if ( count( $row_data ) === 1 && ! isset( $row_data['@type'] ) ) {
+					$items[] = reset( $row_data );
+				} elseif ( ! empty( $row_data ) ) {
+					$items[] = $row_data;
+				}
+			}
+
+			if ( empty( $items ) ) {
+				return null;
+			}
+
+			return $items;
 		}
 	}
 
