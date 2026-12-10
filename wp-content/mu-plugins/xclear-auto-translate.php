@@ -531,6 +531,8 @@ class XclearAutoTranslate
 
             </fieldset>
 
+            <?php do_action('xclear_autotranslate_after_translate_area'); ?>
+
             <!-- Sync product categories -->
             <div class="postbox" style="padding:0 20px 20px">
                 <h2 class="hndle" style="padding:12px 0"><span>🔗 Sync product categories</span></h2>
