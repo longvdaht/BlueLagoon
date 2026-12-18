@@ -475,7 +475,8 @@ class XclearListCategoryWidget extends \Elementor\Widget_Base
                                     </h3>
                                     <?php if ($show_desc && ! empty($desc)) : ?>
                                         <p class="xclear-list-category__card-desc">
-                                            <?php echo esc_html($desc); ?>
+                                            <?php // Keep Google from using card texts as the page snippet (data-nosnippet is ignored on <p>). ?>
+                                            <span data-nosnippet><?php echo esc_html($desc); ?></span>
                                         </p>
                                     <?php endif; ?>
                                 </div>
