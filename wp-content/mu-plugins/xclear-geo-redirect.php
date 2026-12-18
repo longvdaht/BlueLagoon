@@ -90,11 +90,28 @@ class XclearGeoRedirect
             return false;
         }
 
+        // Search engines crawl every language version from their own countries:
+        // redirecting them would keep the other language homepages out of the index.
+        if ($this->isBot()) {
+            return false;
+        }
+
         if (! file_exists(self::DB_PATH)) {
             return false;
         }
 
         return true;
+    }
+
+    /** Crawlers, link-preview fetchers and SEO tools, matched by User-Agent. */
+    private function isBot(): bool
+    {
+        $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+
+        return $userAgent === '' || preg_match(
+            '/(?<!cu)bot\b|(?<!cu)bot[\/;)-]|crawl|spider|slurp|google-inspectiontool|googleother|google-site-verification|mediapartners-google|bingpreview|lighthouse|pagespeed|facebookexternalhit|embedly|whatsapp/i',
+            $userAgent
+        ) === 1;
     }
 
     private function detectCountry(?string $ip): ?string
