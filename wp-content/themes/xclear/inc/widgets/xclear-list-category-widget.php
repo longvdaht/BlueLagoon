@@ -164,11 +164,11 @@ class XclearListCategoryWidget extends \Elementor\Widget_Base
             }
         }
 
-        // Build SELECT options from all published products
+        // Build SELECT options from all published + draft products
         $product_options = ['' => '— Select Product —'];
-        $all_products    = get_posts(['post_type' => 'product', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC']);
+        $all_products    = get_posts(['post_type' => 'product', 'post_status' => ['publish', 'draft'], 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC']);
         foreach ($all_products as $p) {
-            $product_options[$p->ID] = $p->post_title;
+            $product_options[$p->ID] = $p->post_title . ($p->post_status === 'draft' ? ' (Draft)' : '');
         }
 
         $repeater = new \Elementor\Repeater();
@@ -455,9 +455,11 @@ class XclearListCategoryWidget extends \Elementor\Widget_Base
                                 $desc = implode(' ', array_slice($words, 0, $desc_limit)) . '…';
                             }
                         }
+                        $has_link = ! empty($entry['link']);
+                        $card_tag = $has_link ? 'a' : 'div';
                     ?>
-                        <a href="<?php echo esc_url($entry['link']); ?>"
-                           class="xclear-list-category__card">
+                        <<?php echo $card_tag; ?><?php if ($has_link) : ?> href="<?php echo esc_url($entry['link']); ?>"<?php endif; ?>
+                           class="xclear-list-category__card<?php echo $has_link ? '' : ' xclear-list-category__card--no-link'; ?>">
 
                             <div class="xclear-list-category__card-image">
                                 <?php if (! empty($img_url)) : ?>
@@ -477,14 +479,14 @@ class XclearListCategoryWidget extends \Elementor\Widget_Base
                                         </p>
                                     <?php endif; ?>
                                 </div>
-                                <?php if ($columns === '2' && ! empty($card_btn_txt)) : ?>
+                                <?php if ($has_link && $columns === '2' && ! empty($card_btn_txt)) : ?>
                                     <span class="xclear-list-category__card-btn">
                                         <?php echo esc_html($card_btn_txt); ?>
                                     </span>
                                 <?php endif; ?>
                             </div>
 
-                        </a>
+                        </<?php echo $card_tag; ?>>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
@@ -514,16 +516,17 @@ class XclearListCategoryWidget extends \Elementor\Widget_Base
                     continue;
                 }
                 $post = get_post($post_id);
-                if (! $post || $post->post_status !== 'publish') {
+                if (! $post || ! in_array($post->post_status, ['publish', 'draft'], true)) {
                     continue;
                 }
+                $is_draft = $post->post_status === 'draft';
 
                 $img_url = get_the_post_thumbnail_url($post_id, 'large') ?: '';
                 $desc    = $custom !== '' ? wp_strip_all_tags($custom) : wp_strip_all_tags(get_the_excerpt($post));
 
                 $result[] = [
                     'name' => $post->post_title,
-                    'link' => get_permalink($post) ?: '#',
+                    'link' => $is_draft ? '' : (get_permalink($post) ?: '#'),
                     'img'  => $img_url,
                     'alt'  => esc_attr($post->post_title),
                     'desc' => $desc,

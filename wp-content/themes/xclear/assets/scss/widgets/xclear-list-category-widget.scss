@@ -112,6 +112,14 @@ a.xclear-list-category__btn,
         transform: translateY(-4px);
         text-decoration: none;
     }
+
+    &--no-link {
+        cursor: default;
+
+        &:hover {
+            transform: none;
+        }
+    }
 }
 
 .xclear-list-category__card-image {
